@@ -442,8 +442,7 @@ L'ultima implementazione che andremo ad analizzare è quella del "**vettore dei 
 - un array $A$ contenente i **nodi dell'albero**;
 - un array $P$ contenente **il padre di ciascun nodo**.
 
-Si tratta, sostanzialmente, di due "**array paralleli**", ossia di array in cui uno stesso indice può essere utilizzato per accedere simultaneamente a dati contenuti in tutti questi array. In questo caso, ad esempio, si avrà che **l'elemento `A[i]` conterrà un nodo dell'albero, mentre l'elemento `P[i]` conterrà l'indice del padre di `A[i]` all'interno dell'array $A$**. Si osservi che questo metodo di memorizzazione funziona
-senza alcuna modifica anche per alberi non necessariamente binari, in cui cioè ogni nodo può avere un numero qualunque di figli.
+Si tratta, sostanzialmente, di due "**array paralleli**", ossia di array in cui uno stesso indice può essere utilizzato per accedere simultaneamente a dati contenuti in tutti questi array. In questo caso, ad esempio, si avrà che **l'elemento `A[i]` conterrà un nodo dell'albero, mentre l'elemento `P[i]` conterrà l'indice del padre di `A[i]` all'interno dell'array $A$**. Si osservi che questo metodo di memorizzazione funziona senza alcuna modifica anche per alberi non necessariamente binari, in cui cioè ogni nodo può avere un numero qualunque di figli.
 
 Confrontiamo le diverse implementazioni mostrate finora su alcune **operazioni tipiche** che vengono fatte sugli alberi. In particolare, dato un albero $T$ e un suo nodo $v$, le operazioni su cui faremo tale confronto sono:
 - **trovare il padre di $v$**;

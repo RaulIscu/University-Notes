@@ -60,7 +60,7 @@ I tipi di sistema esposti in questo paragrafo si differenziano per il rapporto c
 ___
 ##### Consonanza e risonanza
 
-Proprio in relazione a [[OGA_01 - L'impresa#Vari tipi di sistema|relazioni e interazioni]], è opportuno introdurre due concetti cardine dell'approccio sistemico a un'impresa: la "**consonanza**" e la "**risonanza**".
+Proprio parlando di [[OGA_01 - L'impresa#Vari tipi di sistema|relazioni e interazioni]], è opportuno introdurre due concetti cardine dell'approccio sistemico a un'impresa: la "**consonanza**" e la "**risonanza**".
 
 La prima, tipica delle **relazioni** e dunque più astratta, indica la **compatibilità strutturale tra i sistemi considerati**, la cui presenza o meno consente che questi si possano rapportare in modo efficace dal punto di vista strutturale; in altre parole, la consonanza rappresenta più la **"potenzialità" di connessione** tra due o più sistemi, prima che avvenga concretamente. La seconda, tipica delle **interazioni** e dunque più concreta, rappresenta l'**espressione ideale della consonanza**, l'**attivazione delle relazioni tra due o più sistemi** in modo armonioso ed efficace.
 

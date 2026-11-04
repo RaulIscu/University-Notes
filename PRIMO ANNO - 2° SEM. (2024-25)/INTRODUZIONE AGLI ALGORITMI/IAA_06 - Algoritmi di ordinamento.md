@@ -401,7 +401,7 @@ Si può pensare sostanzialmente, che **scorrere l'array da sinistra verso destra
 
 Dato che l'heap ha tutti i livelli completamente pieni tranne, eventualmente, l'ultimo, si può affermare che **l'altezza $h$ di un heap è in $\Theta(\log n)$**, dove con $n$ si indica il numero di nodi dell'heap stesso. Inoltre, nell'implementazione tramite array, la proprietà di ordinamento verticale indica che **tutti gli elementi in posizione `i`**, ad eccezione della radice, **sono minori o uguali degli elementi in posizione `(i - 1) / 2`**. 
 
-L'heap viene utilizzato soprattutto per eseguire in modo efficiente operazioni di **estrazione del massimo**, di **inserimento** e di **cancellazione** di elementi. Nella seguente tabella, per dimostrare ciò, facciamo un confronto tra le prestazioni dell'heap e quelle di un semplice array, prima non ordinato e poi ordinato
+L'heap viene utilizzato soprattutto per eseguire in modo efficiente operazioni di **estrazione del massimo**, di **inserimento** e di **cancellazione** di elementi. Nella seguente tabella, per dimostrare ciò, facciamo un confronto tra le prestazioni dell'heap e quelle di un semplice array, prima non ordinato e poi ordinato:
 
 | Struttura dati     | Estrazione del massimo | Inserimento | Cancellazione |
 | ------------------ | ---------------------- | ----------- | ------------- |
