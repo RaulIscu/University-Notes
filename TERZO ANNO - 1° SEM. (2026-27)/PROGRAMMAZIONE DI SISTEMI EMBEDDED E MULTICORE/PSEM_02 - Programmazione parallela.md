@@ -19,8 +19,17 @@ In questo corso, approfondiremo la programmazione parallela utilizzando principa
 - **PThreads**, o **Posix Threads**;
 - **CUDA**.
 
-Esistono anche altre librerie, di livello più alto, tuttavia eviteremo di approfondirle dato che preferiscono rinunciare a parte della loro efficienza in favore dell'astrazione e della comodità d'uso. Ciascuna delle estensioni appena elencate si utilizza in contesti diversi, e per capire meglio di cosa stiamo parlando conviene fare una distinzione tra diversi "**sistemi paralleli**". 
+Esistono anche altre librerie, di livello più alto, tuttavia eviteremo di approfondirle dato che preferiscono rinunciare a parte della loro efficienza in favore dell'astrazione e della comodità d'uso. Ciascuna delle estensioni appena elencate si utilizza in contesti diversi, e per capire meglio di cosa stiamo parlando conviene fare una distinzione tra diversi "**sistemi paralleli**". Innanzitutto, una prima divisione può essere fatta tra:
+- sistemi "**shared-memory**", in cui **i core possono accedere tutti alla stessa memoria condivisa**, e in cui sarà dunque necessario coordinare i core, esaminando e aggiornando locazioni di memoria condivise;
+- sistemi "**distributed-memory**", in cui **ogni core ha una sua memoria privata**, e in cui i core potranno comunicare esplicitamente solo tramite scambio di messaggi.
 
-[TODO: Tipi di sistemi paralleli (06 - Slide 19/22)]
+Un'altra distinzione può essere fatta tra:
+- sistemi **MIMD**, o "**Multiple-Instruction Multiple-Data**", in cui **ogni core ha la propria unità di controllo**, e può **lavorare indipendentemente dagli altri**;
+- sistemi **SIMD**, o "**Single-Instruction Multiple-Data**", in cui **i core condividono le unità di controllo**, e dunque **devono eseguire le stesse istruzioni** (o alternativamente rimanere a riposo).
+
+A questo punto, possiamo categorizzare le 4 estensioni che abbiamo nominato in precedenza sulla base del tipo di sistema in cui lavorano:
+
+![[parallel_systems.png]]
+
 [TODO: Concorrenza, parallelismo e distribuzione (06 - Slide 24)]
 [06 - Slide 26/31]
