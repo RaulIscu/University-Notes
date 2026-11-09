@@ -117,7 +117,56 @@ int MPI_Comm_rank(
 
 va a **scrivere all'indirizzo `my_rank_p` il rango del processo chiamante all'interno del comunicatore `comm`**. Diventa a questo punto molto più chiaro lo scopo delle variabili `my_rank` e `comm_sz` all'interno del programma visto: ogni processo che esegue il programma scriverà nella sua copia personale della variabile `my_rank` un intero diverso, e nell'`if` della riga 17 utilizziamo tale variabile per dividere le mansioni tra i vari processi, individuando il processo avente rango $0$; `comm_sz`, invece, servirà per permettere a tale processo di ricevere i `comm_sz - 1` messaggi mandati dagli altri processi, e stamparli.
 
-[TODO: Spiegazione (LIBRO: pag. 94)]
+A questo punto, del nostro esempio rimangono ignote le funzioni che si occupano della **comunicazione tra processi** effettiva: **`MPI_Send`** e **`MPI_Recv`**. Partiamo dalla prima:
+
+```
+int MPI_Send(
+   void*         msg_buf_p,
+   int           msg_size,
+   MPI_Datatype  msg_type,
+   int           dest,
+   int           tag,
+   MPI_Comm      communicator);
+```
+
+I primi tre argomenti riguardano il **contenuto del messaggio** mandato: **`msg_buf_p`** è un **puntatore al blocco di memoria** contenente i dati effettivi del messaggio da inviare; **`msg_size`** indica la **dimensione** del messaggio in questione (non è espressa in byte, ma in base al tipo di dato `msg_type`); **`msg_type`** permette di capire il **tipo** del messaggio, e dunque come leggerlo. Gli ultimi tre argomenti, invece, determinano la **destinazione del messaggio**: **`dest`** specifica il **rango del processo ricevente**; **`tag`** è un **intero non negativo**, che può essere utilizzato per distinguere eventuali messaggi che sarebbero identici altrimenti; **`communicator`** è il **communicator** all'interno del quale sta avvenendo lo scambio di messaggi (in programmi più complessi, può essere utile specificare communicator diversi in base al contesto, per evitare che certi messaggi vengano ricevuti dai processi sbagliati). Nel nostro esempio, la chiamata a questa funzione assume la seguente forma:
+
+```
+MPI_Send(greeting, strlen(greeting) + 1, MPI_CHAR, 0, 0, MPI_COMM_WORLD);
+```
+
+Ora che abbiamo conoscenza degli argomenti della funzione in questione, sappiamo che tale chiamata sta inviando il messaggio `greeting`, lungo `strlen(greeting) + 1` caratteri (il `+ 1` è necessario per includere il carattere `\0`, ossia il carattere di terminazione di una stringa in C), al processo avente rango `0` all'interno del comunicatore `MPI_COMM_WORLD`. Come si può facilmente notare, sia dalla sinossi vista poco fa che dall'esempio, **le funzioni di comunicazione MPI utilizzano un tipo speciale di dato, `MPI_Datatype`, per individuare i tipi di dato C** da utilizzare: questo perché quest'ultimi non possono essere passati come argomenti a una chiamata a funzione. Alcuni dei principali "tipi equivalenti", con annesso il loro corrispondente tipo C, sono elencati nella seguente tabella:
+
+| Tipo di dato MPI     | Tipo di dato C       |
+| -------------------- | -------------------- |
+| `MPI_CHAR`           | `char`               |
+| `MPI_SHORT`          | `short int`          |
+| `MPI_INT`            | `int`                |
+| `MPI_LONG`           | `long int`           |
+| `MPI_LONG_LONG`      | `long long int`      |
+| `MPI_UNSIGNED_CHAR`  | `unsigned char`      |
+| `MPI_UNSIGNED_SHORT` | `unsigned short int` |
+| `MPI_UNSIGNED`       | `unsigned int`       |
+| `MPI_UNSIGNED_LONG`  | `unsigned long int`  |
+| `MPI_FLOAT`          | `float`              |
+| `MPI_DOUBLE`         | `double`             |
+| `MPI_LONG_DOUBLE`    | `long double`        |
+| `MPI_BYTE`           | `byte`               |
+
+Vediamo, a questo punto, anche la funzione **`MPI_Recv`**:
+
+```
+int MPI_Recv(
+   void*         msg_buf_p,
+   int           buf_size,
+   MPI_Datatype  buf_type,
+   int           source,
+   int           tag,
+   MPI_Comm      communicator,
+   MPI_Status*   status_p);
+```
+
+Notiamo subito una corrispondenza diretta tra i primi sei parametri di `MPI_Recv` e i sei di `MPI_Send`: i primi tre, infatti, sono un **puntatore al blocco di memoria** contenente i dati effettivi del messaggio da ricevere (**`msg_buf_p`**), la **dimensione** del messaggio in questione (**`buf_size`**), e il **tipo** del messaggio (**`buf_type`**); i seguenti tre, poi, sono il **rango del processo mittente** il messaggio (**`source`**), l'eventuale **tag** del messaggio in questione, che dovrà corrispondere con il parametro `tag` inserito nella corrispondente chiamata a `MPI_Send` (**`tag`**), e il **communicator** all'interno del quale avviene la comunicazione (**`communicator`**). [TODO: parametro `status_p` (Libro: pag. 97 - 98)]
 ___
 ##### Compilazione ed esecuzione
 
@@ -132,7 +181,32 @@ Anche l'esecuzione è leggermente differente: si utilizza il comando **`mpiexec`
 ```
 mpiexec -n 4 ./mpi_hello
 ``` 
+
+[TODO: Debugging (Slides: 07 - Slide 15)]
+___
+##### Message matching
+
+[[PSEM_03 - MPI#Le prime funzioni MPI|Un paio di paragrafi fa]], abbiamo introdotto le due funzioni cardine della comunicazione tra processi in MPI: `MPI_Send` e `MPI_Recv`. Queste due funzioni vanno utilizzate con cura, e per assicurare un corretto scambio di messaggi va praticato quello che possiamo definire **"message matching"**; in altre parole, ci si deve assicurare che le chiamate alle due funzioni siano compatibili tra loro, prevalentemente dal punto di vista dei loro parametri.
+
+Per capire meglio, lavoriamo direttamente su due chiamate generalizzate, ossia:
+
+```
+MPI_Send(send_buf_p, send_buf_sz, send_type, dest, send_tag, send_comm);
+
+MPI_Recv(recv_buf_p, recv_buf_sz, recv_type, src, recv_tag, recv_comm, &status);
+```
+
+Supponiamo che la chiamata a `MPI_Send` sia effettuata da un certo processo di rango $q$, mentre quella a `MPI_Recv` da un altro processo di rango $r$. In questo contesto, è banale osservare che il messaggio inviato da $q$ potrà essere ricevuto da $r$ solamente se:
+- `recv_comm = send_comm`, ossia se **i due processi lavorano all'interno dello stesso communicator**;
+- `recv_tag = send_tag`, ossia se **il tag del messaggio inviato è lo stesso di quello da ricevere**;
+- `dest = r`, ossia se **il processo ricevente è effettivamente $r$**;
+- `src = q`, ossia se **il processo mittente è effettivamente $q$**.
+
+Tuttavia, seppur queste condizioni siano necessarie, esse non sono sufficienti per garantire una comunicazione di successo. Infatti, anche i parametri relativi al buffer di memoria del messaggio scambiato devono essere compatibili. Si possono individuare varie regole per assicurare al 100% questa compatibilità, ma in generale per la maggior parte dei casi basterà assicurarsi che `recv_type = send_type`, ossia che **il tipo del messaggio inviato sia lo stesso di quello da ricevere**, e che `recv_buf_sz >= send_buf_sz`, ossia che **la dimensione del buffer destinato alla ricezione del messaggio sia maggiore o uguale di quella del buffer che contiene il messaggio effettivamente inviato**.
+
+
+
+[Libro: pag. 97]
 ___
 
-[LIBRO: pag. 91]
 [SLIDES: 07 - Slide ]
