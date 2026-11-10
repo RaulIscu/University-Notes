@@ -34,39 +34,49 @@ ___
 
 ##### AirBnB
 
-[06 - Slide 20/23]
+**AirBnB** nasce come "AirBed & Breakfast" tra il 2007 e il 2008, con i fondatori Brian Chesky e Joe Gebbia. 
+
+Possiamo individuare la loro fase di **Tinkering** proprio in questi primi anni: l'iniziativa nasce ospitando persone nella propria casa, a San Francisco, e solo nel 2008 diventa un servizio a tutti gli effetti, che comunque riscuote pochissimo successo. In questa fase, l'aspetto chiave è la **verifica concreta dell'idea sul mercato**.
+
+La fase dei **Blade Years** si avrà **tra il 2009 e il 2010**: la start-up perfeziona il proprio prodotto, amplia l'offerta dalle sole camere agli appartamenti e alle case, e introduce varie funzionalità che semplificano le prenotazioni; inoltre, nel 2009 l'azienda assume ufficialmente il nome AirBnB, mentre nel 2010 viene lanciata l'applicazione omonima. In questa fase, l'aspetto chiave è il **miglioramento del modello di business e dell'esperienza utente**.
+
+La fase del **Growth Inflection Point** si ha **tra il 2011 e il 2013**: nel febbraio del 2011 AirBnB raggiunge il traguardo di un milione di notti prenotate in totale; nel giugno dello stesso anno viene avviata un'espansione internazionale, e viene aperto un ufficio a Berlino; si aprono nuovi mercati, e avviene una crescita significativa della base di utenti e degli alloggi disponibili. In questa fase, l'aspetto chiave è la **replicabilità del modello di business oltre il mercato iniziale**.
+
+La fase del **Surging Growth** si ha **tra il 2014 e il 2017**: AirBnB continua ad ampliare la sua presenza internazionale e sviluppa nuove offerte; secondo i dati ufficiali, gli ospiti cumulativi passano da circa 10 milioni nel 2013 a 150 milioni nel 2015, e in seguito a 260 milioni nel 2016. In questa fase, gli aspetti chiave sono la **diffusione globale** e la **crescita su larga scala**.
 ___
 ##### Spotify
 
-[06 - Slide 24/27]
+
+
+[06 - Slide 25/27]
 ___
 ##### Netflix
 
-[06 - Slide 28/31]
+[06 - Slide 29/31]
 ___
 ##### YOOX
 
-[06 - Slide 32/35]
+[06 - Slide 33/35]
 ___
 ##### Satispay
 
-[06 - Slide 36/39]
+[06 - Slide 37/39]
 ___
 ##### Scalapay
 
-[06 - Slide 40/43]
+[06 - Slide 41/43]
 ___
 ##### Musixmatch
 
-[06 - Slide 44/47]
+[06 - Slide 45/47]
 ___
 ##### Freetrade
 
-[06 - Slide 48/51]
+[06 - Slide 49/51]
 ___
 ##### Exein
 
-[06 - Slide 52/55]
+[06 - Slide 53/55]
 ___
 ## Le start-up in Italia
 
