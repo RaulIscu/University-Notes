@@ -166,7 +166,14 @@ int MPI_Recv(
    MPI_Status*   status_p);
 ```
 
-Notiamo subito una corrispondenza diretta tra i primi sei parametri di `MPI_Recv` e i sei di `MPI_Send`: i primi tre, infatti, sono un **puntatore al blocco di memoria** contenente i dati effettivi del messaggio da ricevere (**`msg_buf_p`**), la **dimensione** del messaggio in questione (**`buf_size`**), e il **tipo** del messaggio (**`buf_type`**); i seguenti tre, poi, sono il **rango del processo mittente** il messaggio (**`source`**), l'eventuale **tag** del messaggio in questione, che dovrà corrispondere con il parametro `tag` inserito nella corrispondente chiamata a `MPI_Send` (**`tag`**), e il **communicator** all'interno del quale avviene la comunicazione (**`communicator`**). [TODO: parametro `status_p` (Libro: pag. 97 - 98)]
+Notiamo subito una corrispondenza diretta tra i primi sei parametri di `MPI_Recv` e i sei di `MPI_Send`: i primi tre, infatti, sono un **puntatore al blocco di memoria** contenente i dati effettivi del messaggio da ricevere (**`msg_buf_p`**), la **dimensione** del messaggio in questione (**`buf_size`**), e il **tipo** del messaggio (**`buf_type`**); i seguenti tre, poi, sono il **rango del processo mittente** il messaggio (**`source`**), l'eventuale **tag** del messaggio in questione, che dovrà corrispondere con il parametro `tag` inserito nella corrispondente chiamata a `MPI_Send` (**`tag`**), e il **communicator** all'interno del quale avviene la comunicazione (**`communicator`**).
+
+Per quanto riguarda l'argomento **`status_p`**, si tratta di un puntatore a una struttura `MPI_Status`, struttura che deve contenere sempre almeno tre membri:
+- **`MPI_SOURCE`**,
+- **`MPI_TAG`**,
+- **`MPI_ERROR`**,
+
+[TODO: parametro `status_p` (Libro: pag. 98)]
 ___
 ##### Compilazione ed esecuzione
 
@@ -204,9 +211,39 @@ Supponiamo che la chiamata a `MPI_Send` sia effettuata da un certo processo di r
 
 Tuttavia, seppur queste condizioni siano necessarie, esse non sono sufficienti per garantire una comunicazione di successo. Infatti, anche i parametri relativi al buffer di memoria del messaggio scambiato devono essere compatibili. Si possono individuare varie regole per assicurare al 100% questa compatibilità, ma in generale per la maggior parte dei casi basterà assicurarsi che `recv_type = send_type`, ossia che **il tipo del messaggio inviato sia lo stesso di quello da ricevere**, e che `recv_buf_sz >= send_buf_sz`, ossia che **la dimensione del buffer destinato alla ricezione del messaggio sia maggiore o uguale di quella del buffer che contiene il messaggio effettivamente inviato**.
 
+Un caso degno di nota è anche quello in cui **un processo stia ricevendo messaggi da più processi, e il processo ricevente non è a conoscenza dell'ordine in cui i processi mittenti invieranno tali messaggi**. È il caso, ad esempio, in cui l'ipotetico processo $0$ delega del lavoro ai processi $1,\,2,\,\dots,$ `comm_sz - 1`, e quest'ultimi inviano i loro messaggi al processo $0$ solo quando sarà finito questo lavoro: se le mansioni svolte dai processi necessitano di un ammontare di tempo "imprevedibile", e il processo $0$ si pone in attesa di ricezione dai processi in ordine di rango, è perfettamente possibile che alcuni dei processi mittenti saranno bloccati in attesa di poter inviare il loro messaggio, sprecando tempo e risorse. Per evitare questo problema, è possibile utilizzare la **costante speciale `MPI_ANY_SOURCE`**, in corrispondenza alla chiamata `MPI_Recv` del processo ricevente, in modo da ricevere i messaggi nell'ordine in cui essi vengono inviati dai processi man mano che terminano le loro mansioni. Di seguito un esempio di utilizzo di questa tecnica:
 
+```
+for (int i = 1; i < comm_sz; i++)
+{
+   MPI_Recv(result, result_sz, result_type, MPI_ANY_SOURCE, result_tag, comm, MPI_STATUS_IGNORE);
+   Process_result(result);
+}
+```
 
-[Libro: pag. 97]
+Similmente, è possibile che **un processo stia ricevendo più messaggi con tag diversi da un singolo processo, senza sapere in che ordine essi verranno inviati**: per ovviare a quest'altro problema, è possibile utilizzare ancora un'altra **costante speciale**, ossia **`MPI_ANY_TAG`**, sempre all'interno della chiamata a `MPI_Recv`.
+
+Le due costanti speciali appena viste vengono anche definite "**wildcard arguments**", e in generale occorre fare alcune precisazioni per l'utilizzo degli stessi:
+- **solo i processi riceventi possono utilizzare un wildcard argument**, mentre i processi mittenti dovranno sempre specificare rango del processo a cui inviare i messaggi e tag del messaggio;
+- **non sono previsti wildcard arguments per i communicators**, dunque sia ricevente che mittente dovranno specificare il communicator all'interno del quale effettuare lo scambio di messaggi.
 ___
+##### Come avviene concretamente lo scambio di messaggi?
 
-[SLIDES: 07 - Slide ]
+In questo paragrafo, approfondiamo il **meccanismo concreto dello scambio di messaggi** da un processo all'altro. Nonostante molti dei dettagli a riguardo dipendano dal sistema considerato, è possibile trovare alcune somiglianze universali.
+
+Innanzitutto, ovviamente, il processo mittente si occuperà di **"assemblare" il messaggio da inviare**: per fare ciò, si dovranno aggiungere ai dati "grezzi" tutte le informazioni necessarie alla loro trasmissione, come il rango del processo ricevente, il tag, il communicator, e le informazioni relative alla dimensione e al tipo del messaggio stesso. Una volta assemblato il messaggio, ci sono sostanzialmente due possibilità:
+- il processo mittente può **trasmettere il messaggio**;
+- il processo mittente può **bloccarsi**.
+
+Nel primo caso, **il sistema MPI salverà il messaggio** (inclusi i dati aggiuntivi) nel suo spazio di memoria, tenendolo pronto per essere inviato al processo ricevente, e la chiamata a `MPI_Send` terminerà la sua esecuzione, restituendo un risultato. Nel secondo caso, invece, **il processo mittente attenderà di poter iniziare a trasmettere il messaggio**, e la chiamata a `MPI_Send` potrebbe non terminare immediatamente la sua esecuzione. Ciò ci fa capire che, **anche sapendo se la funzione `MPI_Send` ha restituito o meno qualcosa, non sappiamo se il messaggio è stato effettivamente inviato**: l'unica informazione che abbiamo, infatti, è l'occupazione o meno del buffer di memoria utilizzato per conservare tale messaggio. E se volessimo sapere se il messaggio è stato inviato? Oppure, se volessimo che `MPI_Send` restituisse subito, a prescindere dall'invio o meno del messaggio? Per questi scopi, MPI fornisce altre funzioni, che vedremo [[in seguito]].
+
+L'implementazione tipica di `MPI_Send` ha una **dimensione di "troncamento" predefinita**, o "**cutoff size**": solitamente, se un messaggio ha **dimensioni minori della cutoff size**, esso viene subito copiato sul buffer di memoria provvisorio gestito da MPI, e la chiamata a `MPI_Send` ritorna immediatamente, anche se il ricevente non ha ancora iniziato a ricevere il messaggio; al contrario, se il messaggio **supera le dimensioni della cutoff size**, MPI preferisce bloccare la chiamata a `MPI_Send` e aspettare che il processo ricevente sia pronto per lo scambio, e la chiamata ritornerà solo quando quest'ultimo sarà effettivamente iniziato. Il primo viene detto "**invio buffered**", mentre il secondo viene detto "**invio sincrono**".
+
+A differenza di `MPI_Send`, **`MPI_Recv` è sempre una chiamata bloccante**, e blocca il processo chiamante **finché non viene ricevuto il messaggio corrispondente a tale chiamata**. Dunque, nel momento in cui una chiamata a `MPI_Recv` ritorna, sappiamo per certo che il messaggio è stato ricevuto e si trova nel buffer di memoria di destinazione (a meno che non ci sia stato un qualche errore, cosa che possiamo sapere con un controllo sul codice restituito).
+
+Un altro aspetto fondamentale da sapere è che **MPI impone che i messaggi debbano essere "non-overtaking"**: in altre parole, se un processo $q$ invia due messaggi a un processo $r$, allora il primo messaggio inviato deve essere necessariamente a disposizione di $r$ prima del secondo. **Non c'è alcuna restrizione**, tuttavia, **sull'arrivo di messaggi da processi diversi**: in altre parole, se due processi $q$ e $t$ inviano entrambi un messaggio a un processo $r$, e magari $q$ lo invia prima di $t$, non è comunque necessario che il messaggio inviato da $q$ sia disponibile prima di quello inviato da $t$.
+___
+##
+
+[Slides: 07 - Slide ]
+[Libro: pag. 99]
