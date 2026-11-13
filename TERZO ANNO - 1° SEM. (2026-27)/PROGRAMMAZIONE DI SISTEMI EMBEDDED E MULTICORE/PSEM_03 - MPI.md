@@ -166,14 +166,14 @@ int MPI_Recv(
    MPI_Status*   status_p);
 ```
 
-Notiamo subito una corrispondenza diretta tra i primi sei parametri di `MPI_Recv` e i sei di `MPI_Send`: i primi tre, infatti, sono un **puntatore al blocco di memoria** contenente i dati effettivi del messaggio da ricevere (**`msg_buf_p`**), la **dimensione** del messaggio in questione (**`buf_size`**), e il **tipo** del messaggio (**`buf_type`**); i seguenti tre, poi, sono il **rango del processo mittente** il messaggio (**`source`**), l'eventuale **tag** del messaggio in questione, che dovrà corrispondere con il parametro `tag` inserito nella corrispondente chiamata a `MPI_Send` (**`tag`**), e il **communicator** all'interno del quale avviene la comunicazione (**`communicator`**).
+Notiamo subito una corrispondenza diretta tra i primi sei parametri di `MPI_Recv` e i sei di `MPI_Send`: i primi tre, infatti, sono un **puntatore al blocco di memoria** che conterrà i dati effettivi del messaggio ricevuto (**`msg_buf_p`**), la **dimensione** del messaggio in questione (**`buf_size`**), e il **tipo** del messaggio (**`buf_type`**); i seguenti tre, poi, sono il **rango del processo mittente** il messaggio (**`source`**), l'eventuale **tag** del messaggio in questione, che dovrà corrispondere con il parametro `tag` inserito nella corrispondente chiamata a `MPI_Send` (**`tag`**), e il **communicator** all'interno del quale avviene la comunicazione (**`communicator`**).
 
 Per quanto riguarda l'argomento **`status_p`**, si tratta di un puntatore a una struttura `MPI_Status`, struttura che deve contenere sempre almeno tre membri:
 - **`MPI_SOURCE`**,
 - **`MPI_TAG`**,
 - **`MPI_ERROR`**,
 
-[TODO: parametro `status_p` (Libro: pag. 98)]
+[TODO: parametro `status_p` (Libro: pag. 98 | Slides: 07 - Slide 30 - 31)]
 ___
 ##### Compilazione ed esecuzione
 
@@ -189,7 +189,13 @@ Anche l'esecuzione è leggermente differente: si utilizza il comando **`mpiexec`
 mpiexec -n 4 ./mpi_hello
 ``` 
 
-[TODO: Debugging (Slides: 07 - Slide 15)]
+È possibile anche effettuare il **debugging**, ma debuggare un programma parallelo è tipicamente più difficile di farlo su un programma sequenziale. Da terminale, quello che possiamo fare è utilizzare **`ddd`** su un determinato processo per ottenerne lo stato o il risultato. Ad esempio, eseguendo il seguente comando:
+
+```
+mpiexec -n 4 ./test : -n 1 ddd ./test : -n 1 ./test
+```
+
+verrà eseguito il 5° dei 6 processi totali in "modalità debugging", mentre gli altri verranno eseguiti normalmente.
 ___
 ##### Message matching
 
@@ -237,13 +243,110 @@ Innanzitutto, ovviamente, il processo mittente si occuperà di **"assemblare" il
 
 Nel primo caso, **il sistema MPI salverà il messaggio** (inclusi i dati aggiuntivi) nel suo spazio di memoria, tenendolo pronto per essere inviato al processo ricevente, e la chiamata a `MPI_Send` terminerà la sua esecuzione, restituendo un risultato. Nel secondo caso, invece, **il processo mittente attenderà di poter iniziare a trasmettere il messaggio**, e la chiamata a `MPI_Send` potrebbe non terminare immediatamente la sua esecuzione. Ciò ci fa capire che, **anche sapendo se la funzione `MPI_Send` ha restituito o meno qualcosa, non sappiamo se il messaggio è stato effettivamente inviato**: l'unica informazione che abbiamo, infatti, è l'occupazione o meno del buffer di memoria utilizzato per conservare tale messaggio. E se volessimo sapere se il messaggio è stato inviato? Oppure, se volessimo che `MPI_Send` restituisse subito, a prescindere dall'invio o meno del messaggio? Per questi scopi, MPI fornisce altre funzioni, che vedremo [[in seguito]].
 
-L'implementazione tipica di `MPI_Send` ha una **dimensione di "troncamento" predefinita**, o "**cutoff size**": solitamente, se un messaggio ha **dimensioni minori della cutoff size**, esso viene subito copiato sul buffer di memoria provvisorio gestito da MPI, e la chiamata a `MPI_Send` ritorna immediatamente, anche se il ricevente non ha ancora iniziato a ricevere il messaggio; al contrario, se il messaggio **supera le dimensioni della cutoff size**, MPI preferisce bloccare la chiamata a `MPI_Send` e aspettare che il processo ricevente sia pronto per lo scambio, e la chiamata ritornerà solo quando quest'ultimo sarà effettivamente iniziato. Il primo viene detto "**invio buffered**", mentre il secondo viene detto "**invio sincrono**".
+L'implementazione tipica di `MPI_Send` ha una **dimensione di "troncamento" predefinita**, o "**cutoff size**": solitamente, se un messaggio ha **dimensioni minori della cutoff size**, esso viene subito copiato sul buffer di memoria provvisorio gestito da MPI, la chiamata a `MPI_Send` ritorna immediatamente e il buffer del messaggio ritorna utilizzabile, anche se il ricevente non ha ancora iniziato a ricevere il messaggio; al contrario, se il messaggio **supera le dimensioni della cutoff size**, MPI preferisce bloccare la chiamata a `MPI_Send` e inviare piuttosto una "Request to Send", un piccolo messaggio di controllo per gestire la comunicazione, aspettando che il processo ricevente sia pronto per lo scambio (in corrispondenza cioè a una chiamata `MPI_Recv`), e la chiamata ritornerà solo quando quest'ultimo sarà effettivamente iniziato. Il primo approccio viene detto "**invio buffered**", o anche "**protocollo eager**", mentre il secondo viene detto "**invio sincrono**", o anche "**protocollo rendezvous**". Mentre il **protocollo eager** garantisce una **bassissima latenza** e **impedisce al mittente di bloccarsi**, esso **richiede più spazio in memoria** e **consuma risorse** per fare le copie intermedie dei dati; invece, il protocollo rendezvous garantisce **l'assenza di copie intermedie** dei dati da scambiare, ma aggiunge un **costo di latenza** per lo scambio dei messaggi iniziali e **mantiene il mittente bloccato** finché il destinatario non si renderà disponibile. Avendo ben chiara questa particolarità del funzionamento di `MPI_Send`, ci si può facilmente convincere dei rischi di **deadlock** che vengono con essa: se, ad esempio, due processi eseguono contemporaneamente una chiamata `MPI_Send` uno verso l'altro, e solo dopo fanno le rispettive chiamate a `MPI_Recv`, c'è un rischio che i due processi si blocchino per sempre, in particolare nel caso di messaggi di dimensioni elevate (e dunque di utilizzo del protocollo rendezvous). In questi casi, si dovranno utilizzare varianti asincrone oppure la funzione `MPI_Sendrecv`, che vedremo in seguito. [TODO: Link per MPI_Sendrecv e varianti asincrone] 
 
 A differenza di `MPI_Send`, **`MPI_Recv` è sempre una chiamata bloccante**, e blocca il processo chiamante **finché non viene ricevuto il messaggio corrispondente a tale chiamata**. Dunque, nel momento in cui una chiamata a `MPI_Recv` ritorna, sappiamo per certo che il messaggio è stato ricevuto e si trova nel buffer di memoria di destinazione (a meno che non ci sia stato un qualche errore, cosa che possiamo sapere con un controllo sul codice restituito).
 
 Un altro aspetto fondamentale da sapere è che **MPI impone che i messaggi debbano essere "non-overtaking"**: in altre parole, se un processo $q$ invia due messaggi a un processo $r$, allora il primo messaggio inviato deve essere necessariamente a disposizione di $r$ prima del secondo. **Non c'è alcuna restrizione**, tuttavia, **sull'arrivo di messaggi da processi diversi**: in altre parole, se due processi $q$ e $t$ inviano entrambi un messaggio a un processo $r$, e magari $q$ lo invia prima di $t$, non è comunque necessario che il messaggio inviato da $q$ sia disponibile prima di quello inviato da $t$.
 ___
-##
+## La regola del trapezoide su MPI
 
-[Slides: 07 - Slide ]
-[Libro: pag. 99]
+Utilizziamo le informazioni che abbiamo scoperto finora per risolvere un problema un po' più complesso e utile: scriviamo un programma che implementi la **regola del trapezoide**, utile per calcolare le integrazioni, utilizzando MPI.
+
+##### L'idea di base e l'implementazione sequenziale
+
+Prima di proseguire, ricordiamo di cosa stiamo effettivamente parlando. La regola del trapezoide viene utilizzata per **approssimare l'area sottesa al grafico di una funzione $f(x)$**, ossia della figura delimitata da $f(x)$, da due linee verticali e dall'asse $x$. L'idea di base è dividere l'intervallo di interesse sull'asse $x$ in $n$ sotto-intervalli, approssimare l'area sottesa al grafico in ciascun sotto-intervallo con un trapezoide (di cui la base sarà la porzione dell'asse $x$, i lati verticali saranno delle linee verticali passanti per gli estremi di tale porzione, e il lato superiore è la secante al grafico che congiunge i due punti in cui le linee verticali intersecano quest'ultimo), e in seguito calcolare l'area di ciascun trapezoide generato utilizzando la seguente formula:
+$$A=\frac{b}{2}[f(x_{i})+f(x_{i+1})]$$
+dove $x_{i}$ e $x_{i+1}$ sono i due estremi del sotto-intervallo (e dunque della base del trapezoide), $b=x_{i+1}-x_{i}$, è la lunghezza della base del trapezoide, e $f(x_{i})$ e $f(x_{i+1})$ sono le lunghezze dei due lati verticali del trapezoide. Per capire meglio cosa si sta facendo, si guardi la seguente immagine, che mostra il passaggio da area sottesa effettiva e area sottesa approssimata:
+
+![[trapezoidalrule_es.png]]
+
+Naturalmente, gli $n$ sotto-intervalli scelti avranno tutti la stessa lunghezza, dunque indicando con $a$ e $b$ i punti con cui la coppia di linee verticali più esterna interseca l'asse $x$, possiamo affermare in generale che tutti gli $n$ trapezoidi creati avranno base:
+$$b=\frac{b-a}{n}$$
+Ciò vuol dire che, indicando con $x_{0}$ l'estremo più a sinistra dell'intervallo considerato, e $x_{n}$ l'estremo più a destra dello stesso intervallo, abbiamo che:
+$$x_{0}=a\,\,\,\,\,\,\,\,\,\,x_{1}=a+h\,\,\,\,\,\,\,\,\,\,x_{2}=a+2h\,\,\,\,\,\,\,\,\,\,\dots\,\,\,\,\,\,\,\,\,\,x_{n-1}=a+(n-1)h\,\,\,\,\,\,\,\,\,\,x_{n}=b$$
+il che porta la somma totale delle aree dei trapezoidi a essere:
+$$A_{tot}=b\,\left[ \frac{f(x_{0})}{2}+f(x_{1})+f(x_{2})+\,\dots\,+f(x_{n-1})+\frac{f(x_{n})}{2} \right]$$
+Perciò, 
+
+[Slides: 07 - Slide 65/71]
+[Libro: pag. 101/103]
+___
+## Funzioni di MPI non-bloccanti
+
+Le funzioni `MPI_Send` e `MPI_Recv`, seppur ben funzionanti e adatte al loro scopo, presentano dei limiti, principalmente nella loro **natura bloccante**: in corrispondenza di una chiamata a queste due funzioni, il processo chiamante dovrà necessariamente fermarsi e aspettare che il buffer di memoria venga copiato, o che il trasferimento del messaggio venga completato, prima di procedere con l'esecuzione del codice seguente. Ciò porta inevitabilmente a tempi morti nella CPU.
+
+Per ovviare a questo problema, quando possibile, MPI fornisce anche delle **funzioni non-bloccanti**, identificate dal prefisso **`I`** di "Immediate", che permettono di **massimizzare la concorrenza** dato che **ritornano immediatamente non appena viene richiesta la comunicazione**. Questo approccio permette una maggiore sovrapposizione di calcolo e comunicazione: in parole povere, mentre il trasferimento dei dati viene effettuato, la CPU potrà comunque eseguire altre porzioni di codice e andare avanti nel programma. Naturalmente, però, **è anche richiesto un maggior grado di controllo**: il processo mittente dovrà infatti assicurarsi che il buffer sia riutilizzabile e modificabile prima di farlo, mentre il processo ricevente dovrà assicurarsi che la ricezione sia finita prima di leggere i dati.
+
+In questo capitolo, andremo ad approfondire le principali funzioni che permettono di gestire la comunicazione tra processi in modo non bloccante, ossia:
+- **`MPI_Isend`**;
+- **`MPI_Ibsend`**;
+- **`MPI_Issend`**;
+- **`MPI_Irecv`**;
+- **`MPI_Wait`**;
+- **`MPI_Test`**.
+
+##### `MPI_Isend`
+
+La funzione **`MPI_Isend`**, la cui **sinossi** è:
+
+```
+int MPI_Isend(
+   void*          buf,
+   int            count,
+   MPI_Datatype   datatype,
+   int            dest,
+   int            tag,
+   MPI_Comm       comm,
+   MPI_Request*   req);
+```
+
+ha come scopo **iniziare l'invio di un messaggio** e di **ritornare immediatamente**. Analizziamo meglio i suoi **parametri**:
+- **`void* buf`** è un puntatore al buffer di memoria che contiene i dati da inviare;
+- **`int count`** è la dimensione dei dati contenuti nel buffer (espressa in numero di "elementi", non in byte);
+- **`MPI_Datatype datatype`** è il tipo di dato inviato;
+- **`int dest`** è il rango del processo ricevente all'interno del communicator in cui sta avvenendo la comunicazione;
+- **`int tag`** è il tag del messaggio;
+- **`MPI_Comm comm`** è il communicator all'interno del quale sta avvenendo la comunicazione;
+- **`MPI_Request* req`** è un puntatore a una variabile di tipo **`MPI_Request`**, che verrà modificata dalla chiamata e utilizzata eventualmente per verificare lo status dell'operazione in corso.
+___
+##### `MPI_Ibsend`, `MPI_Issend` e `MPI_Irsend`
+
+[Slides: 07 - Slide 51/53]
+___
+##### `MPI_Irecv`
+
+La funzione **`MPI_Irecv`**, la cui **sinossi** è:
+
+```
+int MPI_Irecv(
+   void*          buf,
+   int            count,
+   MPI_Datatype   datatype,
+   int            source,
+   int            tag,
+   MPI_Comm       comm,
+   MPI_Request*   req);
+```
+
+ha come scopo **iniziare la ricezione di un messaggio** e di **ritornare immediatamente**, non attendendo dunque l'arrivo di tutti i dati. Analizziamo meglio i suoi **parametri**:
+- **`void* buf`** è un puntatore al buffer di memoria che conterrà i dati ricevuti;
+- **`int count`** è la dimensione dei dati contenuti nel buffer (espressa in numero di "elementi", non in byte);
+- **`MPI_Datatype datatype`** è il tipo di dato ricevuto;
+- **`int source`** è il rango del processo mittente all'interno del communicator in cui sta avvenendo la comunicazione;
+- **`int tag`** è il tag del messaggio;
+- **`MPI_Comm comm`** è il communicator all'interno del quale sta avvenendo la comunicazione;
+- **`MPI_Request* req`** è un puntatore a una variabile di tipo **`MPI_Request`**, che verrà modificata dalla chiamata e utilizzata eventualmente per verificare lo status dell'operazione in corso.
+___
+##### `MPI_Wait`
+
+[Slides: 07 - Slide 49 - 50]
+___
+##### `MPI_Test`
+
+[Slides: 07 - Slide 49 - 50]
+___
+
+[Slides: 07 - Slide 39/42 - 57 - 58 - 60 - 61]
+[Libro: pag. ]
+___

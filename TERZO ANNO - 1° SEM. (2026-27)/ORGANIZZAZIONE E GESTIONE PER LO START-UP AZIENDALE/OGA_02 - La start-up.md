@@ -46,7 +46,7 @@ La fase del **Surging Growth** si ha **tra il 2014 e il 2017**: AirBnB continua 
 ___
 ##### Spotify
 
-
+**Spotify** nasce nel 2006 grazie ai due fondatori 
 
 [06 - Slide 25/27]
 ___
