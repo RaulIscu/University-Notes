@@ -91,3 +91,88 @@ Per favorire il sorgere delle start-up, sono previste delle forme di **incentiva
 - le **persone fisiche** possono **detrarre dall'IRPEF un importo pari al 30% dell'investimento effettuato** nel capitale di una o più start-up innovative, **fino a un massimo di 1.000.000€** per periodo d'imposta, con l'obbligo però di **mantenere l'investimento per almeno tre anni**;
 - i **soggetti passivi IRES** possono **dedurre dalla base imponibile un importo pari al 30% dell'investimento effettuato** nel capitale di una o più start-up innovative, **fino a un massimo di 1.800.000€** per periodo d'imposta, anche in questo caso con l'obbligo di **mantenere l'investimento per almeno tre anni**.
 ___
+## Come nasce una start-up?
+
+Abbiamo approfondito le principali fasi del [[OGA_02 - La start-up#Ciclo di vita di una start-up|ciclo di vita]] di una start-up, ma **come avviene concretamente il passaggio da una semplice idea a un business effettivo?**
+
+##### L'idea di business
+
+Il primo passaggio fondamentale è la creazione e formalizzazione di un'**idea di business**. Mettere a fuoco un'idea di business avviene principalmente in **3 passaggi sequenziali**:
+- la "**fase di analisi**", in cui si effettua l'acquisizione delle informazioni e delle conoscenze sullo sviluppo del mercato nel quale ci si vuole inserire;
+- la "**fase creativa**", in cui si estrapolano le informazioni ottenute e si trasformano nell'idea effettiva;
+- la "**fase della maturazione e della visione**", in cui si raffina l'idea di business.
+
+Durante la **fase di analisi**, l'obiettivo è **produrre idee innovative** a partire dai dati a disposizione, cercando eventuali buchi di mercato da riempire o fette di mercato da soddisfare. Tale fase coincide, naturalmente, con la **raccolta** e l'**analisi dei dati**, in modo da basarsi il più possibile su informazioni oggettive nelle fasi successive; uno dei metodi principali per fare ciò è la cosiddetta "**mappa dei trend**", una mappa concettuale che raggruppa i trend del momento per analizzare il mercato alla ricerca di un'idea di business. Le fasi principali dello sviluppo di una mappa dei trend sono:
+1. scelta del settore da analizzare;
+2. ricerca sulle parole chiave del settore;
+3. classificazione dei trend;
+4. costruzione della mappa dei trend;
+5. iterazione del processo;
+6. aggiornamento dei livelli di certezza dei trend.
+
+Durante la **fase creativa**, si utilizza il pensiero creativo e il pensiero critico sui dati ottenuti in precedenza: tramite il pensiero creativo, **si generano nuove idee**, inizialmente poco formate e fragili ma anche espansive e innovative; tramite il pensiero critico, **si approfondiscono e si verificano queste nuove idee** in modo selettivo, ponendocisi domande, chiedendocisi se l'idea in questione può raggiungere i criteri del successo, e cancellando molte delle idee proposte inizialmente in favore delle poche migliori. Una delle tecniche più comuni e interessanti per la generazione di idee è quella che viene chiamata "**brainstorming**": la tecnica del brainstorming venne formalizzata per la prima volta nel 1941 da Alex Osborn, e al giorno d'oggi è adottata da moltissime aziende. Per un brainstorming efficace e produttivo, Osborn indica principalmente **4 regole** da seguire:
+- i pensieri a ruota libera sono ben voluti;
+- non deve esserci nessuna critica, e il pensiero critico non deve ancora entrare in gioco;
+- vanno favorite le combinazioni e le migliorie tra idee;
+- va ricercata la quantità, piuttosto che la qualità, delle idee.
+
+Generalmente, una buona seduta di brainstorming si suddivide in 3 sezioni:
+1. la produzione delle idee è mirata prima verso idee "basilari", più comuni e meno innovative;
+2. si allargano poi i confini, dedicandosi alla produzione di idee più insolite e interessanti;
+3. si cercano le idee più innovative e le connessioni inaspettate, per arrivare a quelli che possiamo chiamare "break-through".
+
+Una volta scelta l'idea più interessante e sostenibile nata dal brainstorming, si passa alla terza e ultima fase. Durante la **fase della maturazione e della visione**, **l'idea viene raffinata** e **vengono fatti emergere tutti gli elementi, concetti e risorse necessari alla sua realizzazione**. In questa fase, è utile ricordare alcuni punti importanti:
+- un'idea che sembra perfetta sulla carta non diventa necessariamente un successo nella realtà;
+- per avere successo, una grande idea deve essere supportata da un [[OGA_02 - La start-up#Il Business Model|Business Model]] che funziona;
+- l'idea dovrà piacere ai clienti e rispondere a un loro bisogno, in altre parole dovrà creare del valore per il cliente;
+- l'idea deve essere finanziariamente sostenibile e scalabile, cioè in grado di crescere velocemente e in modo proficuo.
+___
+##### Il Business Model
+
+Una volta definita con chiarezza e raffinata l'[[OGA_02 - La start-up#L'idea di business|idea di business]], siamo pronti a passare al **modello di business**, o "**Business Model**". Vediamo, dunque, cosa si intende concretamente con questo concetto.
+
+Definiamo il Business Model come **l'insieme delle soluzioni organizzative e strategiche attraverso le quali l'impresa acquisisce un vantaggio competitivo**. In generale, il Business Model di una start-up deve avere **4 caratteristiche fondamentali**:
+- la "**sostenibilità**", ossia la **capacità di produrre reddito**, dunque di generare ricavi maggiori dei costi;
+- la "**scalabilità**", ossia la **capacità di crescere velocemente**, facendo aumentare esponenzialmente i ricavi a fronte di costi invece lineari;
+- la "**replicabilità**", ossia la **capacità di replicare il modello su più paesi** e dunque di crescere anche oltre il mercato di nascita;
+- la "**praticabilità**", ossia la **capacità di essere effettivamente attuabile** e sviluppabile nella vita reale.
+
+Ci sono diversi tipi di Business Model, e in questa parte del corso tratteremo i **12 tipi più diffusi**, ossia:
+- il modello **transazionale**;
+- il modello "**Marketplace**";
+- il modello "**Software as a Service**", o "**SaaS**" in breve;
+- il modello "**Freemium**";
+- il modello "**Pay As You Go**";
+- il modello a **noleggio**, o a **leasing**;
+- il modello in **franchising**;
+- il modello "**Broker**";
+- il modello a **community**;
+- il modello ad **affiliazione**;
+- il modello basato su **inserzioni**;
+- il modello a **donazione**.
+
+Il Business Model **transazionale** rappresenta uno dei modelli più tradizionali e diffusi nel panorama economico mondiale. Questo approccio si basa sulla semplice ma efficace logica di **vendere prodotti o servizi direttamente ai consumatori**, generando ricavi attraverso, appunto, le transazioni che avvengono durante gli acquisti. Nel modello transazionale, **i ricavi derivano principalmente e direttamente dalle vendite**, che possono avvenire attraverso **canali fisici** (negozi, ecc. ecc.) **o piattaforme digitali** (piattaforme di e-commerce, ecc. ecc.). Questo modello presenta vari **vantaggi**, tra cui la **facile adattabilità** a una vasta gamma di settori e tipologie di business, la **flessibilità nella definizione dell'offerta** e la **possibilità di costruire relazioni dirette con i clienti**; al tempo stesso, però, pone alcune sfide significative ad esempio nella **creazione e mantenimento di un brand forte**, nello **sviluppo di una strategia di marketing efficace**, e nella **gestione dell'intera catena di valore**, tutti aspetti che richiedono investimenti considerevoli in termini di tempo, finanze ed energie.
+
+Il Business Model a **Marketplace** si basa sulla **creazione di una piattaforma che funga da intermediario tra più gruppi di utenti**, in modo da facilitare le transazioni e creare valore proprio attraverso questa interconnessione; all'interno del Marketplace, dunque, **l'azienda non produce né possiede direttamente i beni o i servizi scambiati**, ma offre semplicemente l'infrastruttura e le regole che consentono agli utenti di interagire efficacemente. Il valore aggiunto, in questo caso, deriva dalla capacità di **ridurre i costi di transazione**, **aumentare la trasparenza** e **creare "effetti di rete"**, di cui beneficiano tutti i partecipanti alla piattaforma: il successo di un modello Marketplace, perciò, dipende proprio dal **saper attrarre e mantenere un numero sufficiente di utenti sulla piattaforma**. L'adozione di questo modello richiede un focus particolare su elementi come la **fiducia**, la **trasparenza**, e la **qualità del servizio**, di conseguenza le piattaforme di successo nel settore investono significativamente in sistemi di recensioni, meccanismi di risoluzione delle dispute e strumenti per garantire transazioni sicure. Alcuni degli esempi più egregi di aziende che aderiscono a questo modello sono **eBay**, **Amazon**, **[[OGA_02 - La start-up#AirBnB|AirBnB]]**, **Etsy**, **Booking.com**, **Uber** e **Vinted**.
+
+Il Business Model "**Software as a Service**", o "**SaaS**" in breve, si basa sulla **distribuzione di software attraverso il cloud**, tipicamente tramite un **sistema di abbonamento** che prevede pagamenti ricorrenti per l'accesso a tale software; questo approccio, alla sua nascita, ha rivoluzionato il modo in cui le aziende accedono e utilizzano software, offrendo numerosi vantaggi sia per i fornitori che per i clienti. Nel modello SaaS, **il software viene ospitato centralmente dal fornitore e reso accessibile agli utenti tramite Internet**, eliminando la necessità di installazioni locali e di manutenzione dell'infrastruttura IT. Per accedere a questo servizio, i clienti tipicamente pagano un canone mensile o annuale, che include aggiornamenti, supporto tecnico ed eventualmente archiviazione di dati nel cloud. Il vantaggio principale di questo modello risiede nella sua capacità di **facilitare l'acquisizione e la fidelizzazione del cliente**: la barriera d'ingresso, infatti, è ridotta rispetto al software tradizionale, poiché non sono richiesti investimenti iniziali significativi per infrastrutture o licenze; tutto ciò concorre per rendere il servizio più accessibile, specialmente per le piccole e medie imprese o per i professionisti indipendenti. Inoltre, il modello SaaS offre una **grande flessibilità e scalabilità**, consentendo ai clienti di adattare facilmente il servizio alle proprie esigenze. Dal punto di vista del fornitore, è pressoché garantito un **flusso di entrate prevedibile e costante** nel tempo, vantaggio che facilita anche la pianificazione finanziaria e gli investimenti; al tempo stesso, però, **il successo dell'impresa dipende fortemente dalla qualità e dall'affidabilità del servizio offerto**, dunque è fondamentale fornire un prodotto che soddisfi costantemente le esigenze dei clienti, garantendo anche elevati standard di sicurezza e disponibilità oltre che una continua innovazione. Alcuni degli esempi più egregi di aziende che aderiscono a questo modello sono **Microsoft** con Office365, **Salesforce**, **DocuSign**, **Slack**, **Netflix** e **Disney** con Disney+.
+
+Il Business Model "**Freemium**" rappresenta una strategia innovativa che combina l'offerta gratuita di un prodotto o servizio di base, con opzioni premium a pagamento. Questo approccio si basa sul **fornire un'esperienza iniziale senza costi**, in modo da attrarre un ampio bacino di utenti, **per poi offrire funzionalità avanzate o contenuti esclusivi dietro un piano a pagamento**. Il **vantaggio principale** di questo modello risiede nella sua **capacità di ridurre drasticamente le barriere all'ingresso per i potenziali clienti**: offrendo un servizio gratuito di base, l'azienda può costruire rapidamente una vasta base di utenti, aumentando la visibilità del brand e creando opportunità di monetizzazione; inoltre, gli utenti gratuiti possono fungere da promotori del servizio. Tuttavia, l'implementazione efficace di questo modello richiede anche un'attenta pianificazione, ed è fondamentale raggiungere un **equilibrio tra le funzionalità offerte gratuitamente e quelle riservate agli utenti premium**: in altre parole, l'offerta gratuita deve essere sufficientemente attraente da catturare l'interesse degli utenti, ma al tempo stesso limitata abbastanza da incentivare l'upgrade al piano a pagamento. Alcuni degli esempi più egregi di aziende che aderiscono a questo modello sono **Spotify**, **DropBox**, **WeTransfer**, **YouTube** e **Subito**.
+
+Il Business Model "**Pay As You Go**" si basa sul **far pagare al cliente il servizio/prodotto solo in base all'effettivo utilizzo dello stesso**. Questo Business Model offre una grande **flessibilità** e **possibilità di personalizzazione dell'offerta**, in base alle esigenze e alle possibilità specifiche di ciascun cliente. Un altro grande vantaggio, similmente al modello Freemium, è l'**abbattimento delle barriere all'ingresso per i nuovi clienti**. Alcuni degli esempi più egregi di aziende che aderiscono a questo modello sono **Amazon** con AWS (Amazon Web Services), **Microsoft** con Microsoft Azure, **Enjoy** e **Lime**.
+
+Il Business Model basato sul **leasing** o il **noleggio**, come è evidente dal nome, si basa proprio sul **noleggio di beni o immobili in cambio del pagamento di un canone periodico**. Si tratta di un Business Model particolarmente adatto per aziende che offrono prodotti o servizi ad alto costo, rendendoli accessibili a un pubblico più ampio attraverso il noleggio invece dell'acquisto diretto. Questo approccio permette alle imprese di accedere a risorse costose senza dover affrontare ingenti investimenti iniziali, distribuendo invece il costo nel tempo. Il **vantaggio principale** di questo Business Model risiede nella **capacità di generare flussi di cassa stabili e prevedibili** attraverso i pagamenti periodici dei clienti; un altro aspetto positivo è la **costruzione di relazioni a lungo termine con i clienti**, favorendo la fidelizzazione e potenziali vendite incrociate di servizi complementari. Alcuni degli esempi più egregi di aziende che aderiscono a questo modello sono **Leasys**, **Ayvens**, **Crédit Agricole Leasing**, **CREDEM Leasing** e **UniCredit Leasing**.
+
+
+
+[Modello franchising: 08, slide 21 - 22]
+[Modello Broker: 08, slide 23 - 24]
+[Modello community: 08, slide 25 - 26]
+[Modello affiliazione: 08, slide 27 - 28]
+[Modello inserzione: 08, slide 29 - 30]
+[Modello donazione: 08, slide 31 - 32]
+___
+##### Il Business Model Canvas
+
+[SLIDES: 09 - slide 10/75]
+___
