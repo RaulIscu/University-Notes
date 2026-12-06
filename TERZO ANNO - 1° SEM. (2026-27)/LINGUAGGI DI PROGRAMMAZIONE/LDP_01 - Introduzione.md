@@ -9,9 +9,20 @@ In particolare, per quest'ultimo punto, è necessario introdurre la nozione di "
 
 ## Vari tipi di semantica
 
+La semantica non è unica, e può invece concentrarsi su diversi aspetti del linguaggio considerato.
+
 ##### Semantica statica
 
-[DISPENSE: pag. 5]
+Nella matematica, **tutto** ciò che si utilizza nell'analisi, nelle dimostrazioni e nei calcoli **ha implicitamente un "tipo"**, anche se non ci si pensa spesso; proprio questa "tipizzazione" permette di chiarire meglio cosa si sta facendo, di direzionare meglio le proprie azioni in merito, e di evitare paradossi o altri tipi di errori.
+
+Nel trattare i programmi come oggetti matematici, **una semantica formale deve dunque assegnare dei tipi al termine del linguaggio**. Sotto questo punto di vista, la semantica diventa una "**semantica statica**", ossia il **sistema dei tipi** di un determinato linguaggio, o in altre parole l'insieme delle regole che consentono di dare un tipo a espressioni, comandi, e altri costrutti di programmazione. Analogamente alla matematica, la determinazione dei tipi in un programma ha come scopo principale quello di **prevenire l'occorrenza di errori durante la sua esecuzione** (si pensi, ad esempio, all'applicazione di funzioni su parametri inappropriati, a un riferimento illegale alla memoria, o al tentativo di dividere un numero per 0).
+
+Nei diversi linguaggi di programmazione esistenti sono stati adottati approcci diversi a questo problema. Le tre branche principali sono:
+- i linguaggi "**esplicitamente tipati**", come **Pascal** o **Algol**;
+- i linguaggi "**implicitamente tipati**", come **ML** o **Haskell**;
+- i linguaggi "**non tipati**", come **LISP** o **Assembler**.
+
+Per garantire comunque la sicurezza ed evitare l'insorgere di errori anche nei linguaggi non tipati, tipicamente essi prevedono dei **meccanismi di "type checking"**, o di **controllo dei tipi**, **dinamici**, ovvero eseguiti a tempo di esecuzione (è il caso di LISP, ad esempio).
 ___
 ##### Semantica dinamica
 
