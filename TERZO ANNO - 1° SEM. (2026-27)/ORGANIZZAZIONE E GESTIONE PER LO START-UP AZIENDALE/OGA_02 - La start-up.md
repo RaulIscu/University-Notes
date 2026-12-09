@@ -177,7 +177,82 @@ Il Business Model a **donazione** risulta particolarmente adatto per organizzazi
 ___
 ##### Il Business Model Canvas
 
-[SLIDES: 09 - slide 10/75]
+Una volta scelto e perfezionato con successo il [[OGA_02 - La start-up#Il Business Model|Business Model]] per la propria start-up, il passaggio successivo sarà tipicamente sviluppare un "**Business Model Canvas**": si tratta, in poche parole, di uno **schema riassuntivo e completo raffigurante le caratteristiche chiave del Business Model adottato**, che aiuti a visualizzare in modo più chiaro quest'ultimo e mostri più nel dettaglio le scelte di implementazione concreta. Generalmente, il Business Model Canvas viene descritto coprendo **4 aree principali**:
+- **clientela**;
+- **offerta**;
+- **infrastruttura**;
+- **sostenibilità finanziaria**.
+
+A loro volta, queste categorie si suddividono in un totale di **9 blocchi**:
+- la clientela si divide in **Customer Segments** (segmenti di clientela), **Channels** (canali) e **Customer Relationships** (relazioni con i clienti);
+- l'offerta è costituita dalle **Value Propositions** (proposte di valore);
+- l'infrastruttura si divide in **Key Resources** (risorse chiave), **Key Activities** (attività chiave) e **Key Partnerships** (partner chiave);
+- la sostenibilità finanziaria si divide in **Revenue Streams** (flussi di ricavi) e **Cost Structures** (struttura dei costi).
+
+A livello grafico, il Business Model Canvas composto da questi 9 blocchi assume la seguente forma:
+
+![[businessmodelcanvas.png]]
+
+[SLIDES: 09 - slide 14]
+
+Approfondiamo più nel dettaglio ciascuno di questi blocchi, nell'ordine in cui si consiglia di compilarli, a partire dalle Value Propositions. Nel blocco **Value Propositions**, vengono indicati i **prodotti e servizi che rappresentano un valore per uno specifico segmento di clienti**; si tratta sostanzialmente dei motivi per cui i clienti dovrebbero scegliere la propria azienda rispetto ad altre, e rappresenta dunque un'**aggregazione dei benefici che un'azienda offre ai clienti**. Nel compilare le Value Propositions della propria azienda, si dovrebbe dunque cercare di fare proposte innovative, o in alternativa simili a offerte già esistenti ma con caratteristiche aggiuntive, ad esempio tramite i seguenti elementi:
+- **novità**, in modo da distinguersi dai competitor e da cercare di soddisfare bisogni che forse i clienti neanche percepivano come tali in precedenza;
+- **performance**, ad esempio cercando di migliorare la prestazione di un prodotto o di un servizio già esistente;
+- **personalizzazione**, tentando dunque di adattare i propri prodotti e servizi alle esigenze specifiche di singoli clienti o di determinati segmenti di clientela;
+- "**portare a termine il lavoro**", ossia assistere i clienti a finalizzare determinati lavori o mansioni;
+- **design**, in quanto il modo in cui viene percepito e progettato un prodotto è un elemento molto importante ma anche molto difficile da perfezionare;
+- **brand e status**, dato che i clienti possono trovare del valore anche semplicemente nell'utilizzare o mostrare un prodotto di una determinata marca;
+- **prezzo**, ossia offrire valore simile a un prezzo più basso in modo da soddisfare maggiormente i clienti più sensibili a quest'ultimo;
+- **riduzione dei costi**, proponendo dunque servizi che permettano ai clienti di ridurre le proprie spese;
+- **riduzione dei rischi**, offrendo prodotti o servizi più sicuri o con più garanzie;
+- **accessibilità**, dunque rendere accessibili prodotti o servizi a clienti che prima non potevano accederci;
+- **convenienza**, rendendo cioè i propri prodotti più semplici e convenienti da utilizzare rispetto a quelli dei propri competitor.
+
+[TODO: Esempio Google (09 - slide 18/22)]
+
+Passiamo dunque ai **Customer Segments**, blocco all'interno del quale vengono descritti **i diversi gruppi di persone e/o organizzazioni ai quali l'azienda si rivolge con i suoi servizi o prodotti**; naturalmente, si tratta di un blocco fondamentale, dato che sono proprio i clienti dell'azienda il motore della stessa. Per soddisfare al meglio i bisogni dei clienti, le aziende tendono a raggrupparli in "**segmenti**" (da qui viene il nome del blocco), in base a bisogni o comportamenti comuni: un Business Model può dunque rivolgersi a uno o più segmenti di clientela, grandi o piccoli che siano, ma la scelta di tali segmenti deve essere consapevole e decisa, in modo da rendere il proprio modello di business il più mirato ed efficace possibile. **Un gruppo di clienti rappresenta un segmento di clientela separato se**:
+- i loro bisogni richiedono o giustificano un'**offerta specifica**;
+- vengono raggiunti attraverso un **determinato canale di distribuzione** (parleremo dei canali tra poco), **diverso da altri gruppi di clienti**;
+- richiedono un **diverso tipo di relazione**;
+- hanno una **profittabilità** sensibilmente **differente**;
+- sono **disposti a pagare per diversi aspetti dell'offerta**.
+
+In base a questi criteri, tipicamente un'azienda si concentra su una diversa **tipologia di segmenti di clientela**, tra cui:
+- il "**Mass Market**", o **mercato di massa**, che corrisponde sostanzialmente a un'**assenza di distinzione tra i diversi segmenti**, dunque con la proposta di valore, i canali di distribuzione e le relazioni con i clienti che si concentrano tutti in un unico gruppo con gli stessi bisogni e problemi (si tratta di un approccio caratteristico, ad esempio, del mercato dell'elettronica di massa);
+- il "**Niche Market**", o **mercato di nicchia**, che consiste nel **rivolgersi esclusivamente a segmenti di clientela specifici e specializzati**, con la proposta di valore, i canali di distribuzione e le relazioni con i clienti che sono tutti adattati alle esigenze specifiche della fetta di mercato considerata (si può pensare, ad esempio, ai fabbricanti di componenti per le automobili, che naturalmente si rivolgono in primis ai bisogni dei produttori delle stesse);
+- la "**Segmented**", o **segmentata**, in cui il Business Model **distingue tra più segmenti di mercato in base ai loro bisogni e ai loro problemi**, e in cui i vari gruppi di clienti possono essere distinti in base al potere di spesa (ciò accade, ad esempio, nel mercato degli orologi di lusso) o alla finalità (un esempio può essere il mercato della produzione di componenti micromeccanici, in cui si avranno approcci ben diversi in base alla finalità del componente prodotto);
+- la "**Diversified**", o **diversificata**, in cui **un'azienda serve due o più segmenti diversi e non correlati in alcun modo**, ognuno avente i suoi bisogni e problemi (un esempio importante può essere Amazon, che gestisce due servizi totalmente separati e rivolti a target diversi come il marketplace Amazon.com e i servizi cloud AWS);
+- le "**Multi-Sided Platforms**", o **piattaforme multilaterali**, un approccio in cui il Business Model **si rivolge a due o più segmenti di clientela interdipendenti** (si può pensare, ad esempio, a un'azienda che gestisce carte di credito, che dovrà dunque interfacciarsi non solo con gli effettivi utilizzatori delle carte ma anche con gli esercizi commerciali che la dovranno accettare).
+
+[TODO: Esempio AirBnB (09 - slide 27/29)]
+
+Vediamo ora il blocco **Channels**, all'interno del quale viene descritto **come l'azienda comunica e come raggiunge i suoi segmenti di clientela**. In questo blocco, dunque, verranno esposti i fattori legati alla comunicazione, alla distribuzione e ai canali di vendita dell'azienda, in altre parole l'interfaccia della stessa con i suoi clienti. I canali di distribuzione sono fondamentali, soprattutto per svolgere le seguenti funzioni:
+- **sensibilizzare i clienti** sui prodotti e i servizi dell'azienda;
+- **aiutare i clienti a valutare le proposte di valore** dell'azienda;
+- **permettere ai clienti di acquistare prodotti o servizi specifici**;
+- **offrire una proposta di valore** ai clienti;
+- **fornire assistenza** ai clienti dopo la vendita.
+
+Queste 5 funzioni possono essere riassunte proprio nelle **5 fasi dell'interazione tra cliente e azienda**, ossia rispettivamente **Awareness**, **Evaluation**, **Purchase**, **Delivery** e **Aftersales**.
+
+[TODO: Esempio Google (09 - slide 33/36)]
+
+Il quarto blocco che andiamo a vedere è **Customer Relationships**, in cui si vuole descrivere il **tipo di relazioni che un'azienda stabilisce con gli specifici segmenti di clientela**. Mantenere delle buone relazioni con il cliente porta a diversi benefici, tra cui un'acquisizione più facile, una maggiore probabilità di mantenimento, e tipicamente anche un aumento delle vendite. Ci sono **diverse categorie di relazioni con i clienti** che possono anche co-esistere per un particolare segmento di clientela, le principali sono:
+- 
+
+[SLIDES: 09 - slide 37 - 38]
+[TODO: Esempio AirBnB (09 - slide 39/41)]
+[SLIDES: 09 - slide 42/44]
+[TODO: Esempio Google (09 - slide 45/48)]
+[SLIDES: 09 - slide 49 - 50]
+[TODO: Esempio AirBnB (09 - slide 51/54)]
+[SLIDES: 09 - slide 55 - 56]
+[TODO: Esempio Google (09 - slide 57/59)]
+[SLIDES: 09 - slide 60 - 61]
+[TODO: Esempio AirBnB (09 - slide 62/65)]
+[SLIDES: 09 - slide 66/68]
+[TODO: Esempio Google (09 - slide 69/72)]
+[TODO: Esempi completi Google e AirBnB (09 - slide 73/75)]
 ___
 ##### Il Business Plan
 

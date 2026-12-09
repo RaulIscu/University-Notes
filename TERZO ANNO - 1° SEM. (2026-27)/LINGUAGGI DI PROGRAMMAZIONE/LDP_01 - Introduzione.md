@@ -26,17 +26,14 @@ Per garantire comunque la sicurezza ed evitare l'insorgere di errori anche nei l
 ___
 ##### Semantica dinamica
 
-[DISPENSE: pag. 6]
-___
-##### Semantica operazionale
+Se la [[LDP_01 - Introduzione#Semantica statica|semantica statica]] descrive il significato di un linguaggio o di un programma dal punto di vista dei tipi che lo compongono, la "**semantica dinamica**" svolge la medesima operazione **in base al comportamento del programma durante l'esecuzione**. Tale descrizione del significato del programma può essere **informale** (ma non necessariamente, per questo, imprecisa) oppure **formale**, sfruttando cioè nozioni e tecniche proprie della matematica e della logica.
 
-[DISPENSE: pag. 6]
-___
-##### Semantica denotazionale
+Tradizionalmente, possiamo individuare **tre approcci alla semantica dinamica**:
+- la "**semantica operazionale**";
+- la "**semantica denotazionale**";
+- la "**semantica assiomatica**".
+
+Nella **semantica operazionale**, **il significato di un programma viene descritto da una relazione matematica tra i termini del linguaggio**, relazione che rappresenta una nozione di "**valutazione**".
 
 [DISPENSE: pag. 6 - 7]
-___
-##### Semantica assiomatica
-
-[DISPENSE: pag. 7]
 ___
