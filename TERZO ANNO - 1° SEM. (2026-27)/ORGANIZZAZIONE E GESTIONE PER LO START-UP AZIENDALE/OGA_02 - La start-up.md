@@ -18,7 +18,7 @@ Per capire meglio come queste fasi compongono il modello della crescita a hockey
 
 Durante la fase di **Tinkering**, gli imprenditori si occupano dell'**analisi e esplorazione dell'idea alla base della start-up**, valutandone la fattibilità e cercando di trovare il giusto equilibrio; il Tinkering terminerà quando si è fatto tutto il possibile per trasformare con successo l'idea di business in realtà. Tipicamente, i fondatori di una start-up non abbandonano il loro lavoro precedente in questa fase, essendo la start-up ancora in uno stato embrionale e non producendo profitto. Nonostante questa sia la fase con meno pressione sull'imprenditore, esso può comunque commettere degli **errori** in questa fase, ad esempio perdere troppo tempo nella costruzione di un modello di business elaborato, oppure non discutere o mostrare campioni di prodotti e non cercare feedback. In questa prima fase, del resto, **l'attenzione principale dell'imprenditore dovrebbe essere la sperimentazione e lo sviluppo dell'offerta in base al feedback ricevuto dai possibili clienti**.
 
-Durante la fase dei **Blade Years**, **l'idea viene convalidata sul mercato con le prime versioni** (spesso si ricorre a un MVP, o Minimum Viable Product, ossia una versione primitiva e semplice del prodotto o servizio che si vuole vendere, focalizzata solamente sull'obiettivo principale che dovrebbe conseguire il prodotto) e **viene sviluppata l'offerta finale e il modello di business**. In questa fase, tipicamente, gli imprenditori coinvolti nella start-up abbandonano il lavoro precedente per concentrarsi appieno su di essa; si tratta di una fase che in genere dura sui 3-4 anni, e in cui i ricavi sono esigui (per finanziare le spese spesso si ricorre a "**bootstrapping**" o a "**crowdfunding**"). Alcuni degli **errori** più comuni che si commettono nella fase dei Blade Years sono:
+Durante la fase dei **Blade Years**, **l'idea viene convalidata sul mercato con le prime versioni** (spesso si ricorre a un MVP, o Minimum Viable Product, ossia una versione primitiva e semplice del prodotto o servizio che si vuole vendere, focalizzata solamente sull'obiettivo principale che dovrebbe conseguire) e **viene sviluppata l'offerta finale e il modello di business**. In questa fase, tipicamente, gli imprenditori coinvolti nella start-up abbandonano il lavoro precedente per concentrarsi appieno su di essa; si tratta di una fase che in genere dura sui 3-4 anni, e in cui i ricavi sono esigui (per finanziare le spese spesso si ricorre a "**bootstrapping**" o a "**crowdfunding**"). Alcuni degli **errori** più comuni che si commettono nella fase dei Blade Years sono:
 - dedicare troppo tempo o energie a fare presentazioni elaborate per raccogliere finanziamenti;
 - spendere cifre esagerate per le attività di vendita e marketing;
 - non essere disposti ad apportare ulteriori modifiche al prodotto.
@@ -177,7 +177,7 @@ Il Business Model a **donazione** risulta particolarmente adatto per organizzazi
 ___
 ##### Il Business Model Canvas
 
-Una volta scelto e perfezionato con successo il [[OGA_02 - La start-up#Il Business Model|Business Model]] per la propria start-up, il passaggio successivo sarà tipicamente sviluppare un "**Business Model Canvas**": si tratta, in poche parole, di uno **schema riassuntivo e completo raffigurante le caratteristiche chiave del Business Model adottato**, che aiuti a visualizzare in modo più chiaro quest'ultimo e mostri più nel dettaglio le scelte di implementazione concreta. Generalmente, il Business Model Canvas viene descritto coprendo **4 aree principali**:
+Una volta scelto e perfezionato con successo il [[OGA_02 - La start-up#Il Business Model|Business Model]] per la propria start-up, il passaggio successivo sarà tipicamente sviluppare un "**Business Model Canvas**": si tratta, in poche parole, di uno **schema riassuntivo e completo raffigurante le caratteristiche chiave del Business Model adottato**, che aiuti a visualizzare in modo più chiaro quest'ultimo e mostri più nel dettaglio le scelte concrete di implementazione. Generalmente, il Business Model Canvas viene descritto coprendo **4 aree principali**:
 - **clientela**;
 - **offerta**;
 - **infrastruttura**;
@@ -292,6 +292,63 @@ Naturalmente, i costi di un'azienda possono essere divisi in **costi fissi**, os
 ___
 ##### Il Business Plan
 
-[SLIDES: 10 - slide 3/24]
-[SLIDES: 11 - slide 8/11]
+L'ultima fase di progettazione e raffinazione è quella del **Business Plan**. Attraverso il Business Plan, sarà possibile **definire obiettivi chiari**, **pianificare le strategie** e **valutare la fattibilità economica**, considerando sia elementi di natura qualitativa e quantitativa.
+
+Il Business Plan si suddivide in **12 sezioni**:
+1. **Executive Summary**;
+2. **mercato di riferimento**;
+3. **problema**;
+4. **soluzione**;
+5. **USP**, o **Unique Selling Proposition**;
+6. **competitors e vantaggi competitivi**;
+7. **SWOT Analysis**;
+8. **Business Model, strategia di marketing e vendite**;
+9. **roadmap**;
+10. **team**;
+11. **piano economico-finanziario**;
+12. **richiesta e utilizzo di fondi**.
+
+L'**Executive Summary** è fondamentale in quanto il **primo elemento esaminato dagli investitori**, che spesso decidono se completare o meno la lettura del Business Plan anche solo in base ad esso. In questa introduzione, vanno inseriti gli elementi più rilevanti del piano e spiegare in modo chiaro e sintetico i suoi punti principali, con l'obiettivo di catturare l'attenzione del lettore; si dovranno trattare gli **obiettivi principali** dell'azienda, le **strategie chiave**, le **previsioni finanziarie**, i **prodotti e/o servizi offerti**, i principali **punti di forza**, i **fattori differenzianti** rispetto ai competitors, e i **motivi per cui il business merita attenzione e supporto**. È consigliabile redigere l'Executive Summary per ultimo, in quanto riassunto dei vari capitoli che saranno già stati completati e analizzati in tutte le loro parti.
+
+Nella sezione del **mercato di riferimento**, si esplicita **a quale mercato si rivolge l'azienda con il suo prodotto o servizio**. In questa sezione, è fondamentale mostrare dati attendibili provenienti da fonti terze, numeri riguardanti i clienti e il giro d'affari potenziali, e trend del mercato analizzato. All'interno di questa analisi, vengono identificati:
+- **TAM**, o **Total Addressable Market**, ossia la domanda totale di un determinato prodotto o servizio;
+- **SAM**, o **Served Addressable Market**, ossia il mercato potenzialmente disponibile per tale prodotto o servizio;
+- **SOM**, o **Serviceable & Obtainable Market**, ossia il mercato realisticamente raggiungibile dall'azienda.
+
+Questi tre "mercati", come si può facilmente intuire, sono uno il sottoinsieme dell'altro, in questo modo:
+
+![[tam_sam_som.png]]
+
+Nella terza sezione si affronta il **problema**, ossia le **difficoltà che possono avere gli utenti** nell'ambito di riferimento, come vengono affrontate attualmente e perché le soluzioni attuali sono inefficienti. In questa sezione, il problema deve essere descritto chiaramente e anche in termini economici.
+
+Dopo il problema, passiamo alla **soluzione**, ossia a **cosa viene proposto come soluzione ai problemi individuati**. La trattazione, in questa sezione, dovrà essere sintetica ma chiara, cercando di evitare termini troppo tecnici o poco comprensibili e concentrandosi piuttosto sui benefici concreti portati dal proprio prodotto o servizio; nel descrivere la soluzione, uno strumento molto efficace è l'utilizzo degli "use cases", ossia di esempi concreti, anche della vita di tutti i giorni, in cui il prodotto descritto torna utile e risolve difficoltà o problematiche varie.
+
+Una volta individuato il problema e proposta una soluzione, si dovrà dimostrare perché la propria soluzione è diversa e più duratura rispetto a quelle già presenti: ciò viene fatto grazie alla **USP**, o **Unique Selling Proposition**. In questa sezione, si dovrà dunque **esporre in modo chiaro quali sono le caratteristiche uniche e innovative** del proprio prodotto o servizio, **perché durerà nel tempo**, e **come farà a migliorare la vita dei clienti**. Se vogliamo trovare un parallelo tra il Business Plan e il [[OGA_02 - La start-up#Il Business Model Canvas|Business Model Canvas]], possiamo affermare che **l'USP ha come base di partenza il blocco Value Propositions** del BMC.
+
+Segue la sezione dei **competitors e vantaggi competitivi**, in cui vanno individuati:
+- i principali competitors nella fetta di mercato di interesse (diretti e indiretti);
+- i vantaggi competitivi della propria azienda rispetto a tali competitors.
+
+Si arriva così alla **SWOT Analysis**, un'analisi dei fattori interni ed esterni che influenzeranno l'andamento dell'azienda. L'acronimo SWOT indica proprio i 4 ambiti principali in cui si svolge tale analisi, con i primi due che rappresentano gli ambiti interni e gli ultimi due quelli esterni:
+- **Strengths**, ossia i punti di forza dell'azienda;
+- **Weaknesses**, ossia i punti di debolezza dell'azienda;
+- **Opportunities**, ossia le opportunità esterne che può sfruttare l'azienda;
+- **Threats**, ossia le possibili minacce al successo dell'azienda.
+
+Un esempio di ambiti su cui effettuare una SWOT Analysis può essere il seguente:
+
+![[swot_esempio.png]]
+
+Nella sezione di **Business Model, strategia di marketing e vendite** si approfondiscono, in ordine:
+1. il [[OGA_02 - La start-up#Il Business Model|Business Model]] che si è scelto di adottare per la propria azienda;
+2. le strategie di marketing (eventi, pubblicità online, influencer, ecc. ecc.);
+3. le strategie di vendita (diretta, indiretta, mista, tramite distributori, ecc. ecc.).
+
+Segue la sezione dedicata alla **roadmap**, in cui si **illustra come si pensa di sviluppare il proprio prodotto e la propria strategia di vendita**. All'interno di tale roadmap, si prevede l'inserimento di alcune "milestones", ad esempio riferite alle principali innovazioni sul prodotto, alle crescite maggiori della base di clienti, o a risultati tecnici fondamentali per lo sviluppo.
+
+Arriviamo così alla terz'ultima sezione del Business Plan, ossia quella del **team**. In tale sezione, si elencano i **componenti principali del team, con le esperienze rilevanti ai fini del progetto**. Per ogni componente, tipicamente si indica il ruolo, le capacità e le esperienze, le competenze complementari e si usa inserire anche una foto di tale componente.
+
+Nel **piano economico-finanziario**, si vanno a inserire le **proiezioni dei prossimi 5 anni a livello di ricavi, costi, investimenti e [[OGA_01 - L'impresa#Conto economico|EBITDA]]**, includendo grafici e dando risalto ai **KPI**, o **Key Performance Indicators**, principali (ad esempio il numero di utenti o clienti, il numero di paesi in cui si opera, ecc. ecc.). Con gli elementi contenuti nel piano economico-finanziario, si potranno costruire il Conto Economico e i flussi di cassa dell'azienda, e in particolare questi ultimi saranno fondamentali per quantificare gli investimenti necessari da terzi, fulcro dell'ultima sezione del Business Plan.
+
+Nell'ultima sezione, ossia quella della **richiesta** e dell'**utilizzo dei fondi**, si quantifica l'importo totale dei fondi necessari al piano di sviluppo, così come l'importo richiesto dalla società ad investitori esterni, e anche le tempistiche di utilizzo dei capitali richiesti nei prossimi anni. In questa sezione, dunque, bisognerà comunicare in modo chiaro e diretto l'**importo richiesto**, l'**utilizzo dei fondi nel corso del tempo** e i **risultati che si spera di raggiungere con tali fondi**, oltre che **come verrà creato valore utilizzandoli**. Al tempo stesso, si dovrà chiarire qual è l'eventuale exit dell'investitore (ad esempio quotazioni dell'azienda, potenziali ricavi dalla vendita della stessa, ecc. ecc.).
 ___
