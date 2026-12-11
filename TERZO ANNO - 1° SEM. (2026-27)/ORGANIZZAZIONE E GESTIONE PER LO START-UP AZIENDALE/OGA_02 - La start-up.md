@@ -193,8 +193,6 @@ A livello grafico, il Business Model Canvas composto da questi 9 blocchi assume 
 
 ![[businessmodelcanvas.png]]
 
-[SLIDES: 09 - slide 14]
-
 Approfondiamo più nel dettaglio ciascuno di questi blocchi, nell'ordine in cui si consiglia di compilarli, a partire dalle Value Propositions. Nel blocco **Value Propositions**, vengono indicati i **prodotti e servizi che rappresentano un valore per uno specifico segmento di clienti**; si tratta sostanzialmente dei motivi per cui i clienti dovrebbero scegliere la propria azienda rispetto ad altre, e rappresenta dunque un'**aggregazione dei benefici che un'azienda offre ai clienti**. Nel compilare le Value Propositions della propria azienda, si dovrebbe dunque cercare di fare proposte innovative, o in alternativa simili a offerte già esistenti ma con caratteristiche aggiuntive, ad esempio tramite i seguenti elementi:
 - **novità**, in modo da distinguersi dai competitor e da cercare di soddisfare bisogni che forse i clienti neanche percepivano come tali in precedenza;
 - **performance**, ad esempio cercando di migliorare la prestazione di un prodotto o di un servizio già esistente;
@@ -238,19 +236,57 @@ Queste 5 funzioni possono essere riassunte proprio nelle **5 fasi dell'interazio
 [TODO: Esempio Google (09 - slide 33/36)]
 
 Il quarto blocco che andiamo a vedere è **Customer Relationships**, in cui si vuole descrivere il **tipo di relazioni che un'azienda stabilisce con gli specifici segmenti di clientela**. Mantenere delle buone relazioni con il cliente porta a diversi benefici, tra cui un'acquisizione più facile, una maggiore probabilità di mantenimento, e tipicamente anche un aumento delle vendite. Ci sono **diverse categorie di relazioni con i clienti** che possono anche co-esistere per un particolare segmento di clientela, le principali sono:
-- 
+- l'**assistenza personale**, ossia una relazione basata sull'interazione umana diretta, in cui il cliente comunica con un vero referente dell'azienda per ricevere aiuto durante o in seguito al processo di vendita;
+- l'**assistenza personale dedicata**, un livello in più rispetto a quella appena vista, in quanto stavolta il referente è specificatamente dedicato al cliente in questione (si tratta di una relazione più "intima", che tipicamente si sviluppa durante un lungo periodo di tempo);
+- il **self-service**, che corrisponde sostanzialmente a un'assenza di relazioni dirette con i clienti, con quest'ultimi che gestiscono l'acquisto e il problem-solving seguente in autonomia;
+- gli "**automated services**", ossia relazioni tra clienti e chatbot, IA, o motori di assistenza automatizzati;
+- le **community**, che permettono una relazione tra utenti e altri utenti all'interno di una comunità allargata, in modo da permettere a clienti con più esperienza di informare i nuovi, e al tempo stesso da facilitare la connessione tra i clienti dell'azienda;
+- la **co-creazione**, un tipo di relazione diretta più "attiva" di quelle viste finora, in cui l'azienda o il venditore cerca di creare valore insieme ai clienti (ad esempio invitando a scrivere recensioni, che potranno tornare utili a clienti futuri).
 
-[SLIDES: 09 - slide 37 - 38]
 [TODO: Esempio AirBnB (09 - slide 39/41)]
-[SLIDES: 09 - slide 42/44]
+
+Ora, vediamo più nel dettaglio il blocco **Revenue Streams**. Tale blocco rappresenta i **ricavi che l'azienda riesce a generare da ogni segmento di clientela**; in altre parole, qui vengono descritte le **modalità in cui i clienti pagano i prodotti o servizi**, o anche più in generale **in che modo l'azienda ottiene i suoi ricavi**. Ogni flusso di ricavi ha un proprio "meccanismo di prezzo", e un Business Model può includere anche due tipi diversi di flussi di ricavi. In genere, i principali flussi, quindi i principali modi in cui un'azienda trae ricavi dai suoi clienti, sono:
+- la **vendita di un bene**, detta anche "**asset sale**", che rappresenta il flusso di ricavo più comune e si materializza nella vendita della proprietà di un prodotto fisico;
+- la **tariffa d'uso**, detta anche "**usage fee**", con cui i ricavi sono generati dall'utilizzo di un servizio, e dunque più viene utilizzato il servizio più pagherà il cliente;
+- la **sottoscrizione**, detta anche "**subscription fee**", che consiste nel vendere "continuamente" per un periodo prolungato l'accesso a un servizio tramite pagamenti regolari;
+- il **prestito**, l'**affitto** o il **leasing**, flussi di ricavi in cui il concetto alla base è garantire temporaneamente il diritto esclusivo di utilizzo su un particolare bene, per un periodo prestabilito e ad un prezzo ben definito;
+- la **licenza**, detta anche "**licensing**", che consiste nel fornire al cliente il permesso di utilizzare un determinato titolo di proprietà intellettuale in cambio di importi stabiliti, in modo che l'acquirente possa generare a sua volta dei ricavi senza dover necessariamente produrre un prodotto o commercializzare un servizio;
+- le **commissioni di intermediazione**, dette anche "**brokerage fee**", flusso particolare in cui i ricavi derivano dall'intermediazione tra due o più parti;
+- la **pubblicità**, detta anche **advertising**, con cui i ricavi vengono generati dalle commissioni per la pubblicizzazione di un prodotto, servizio o brand di terzi.
+
 [TODO: Esempio Google (09 - slide 45/48)]
-[SLIDES: 09 - slide 49 - 50]
+
+Entrando nella macro-categoria dell'Infrastruttura, troviamo il blocco **Key Resources**. In questo blocco, si descrivono le **risorse più importanti necessarie per far funzionare il Business Model considerato**. Anche Key Resources è un blocco particolarmente importante, dato che ogni tipo di azienda per funzionare avrà bisogno di risorse, in modo da consentire la creazione e l'offerta di valore, il raggiungimento dei mercati, il mantenimento delle relazioni con i clienti e la generazione di ricavi. Tipicamente, le risorse chiave di un'azienda possono essere di proprietà, affittate o fornite da partner chiave. Al tempo stesso, esse possono essere divise nelle seguenti categorie:
+- **risorse fisiche**, che comprendono beni fisici come impianti di produzione, edifici, veicoli, macchine, impianti, sistemi di punti vendita e reti di distribuzione;
+- **risorse intellettuali**, che comprendono brand, conoscenze proprietarie, brevetti e marchi, partnerships e database di clienti;
+- **risorse umane**, che comprendono principalmente dipendenti e consulenti;
+- **risorse finanziarie**, che comprendono liquidità, linee di credito e stock options.
+
 [TODO: Esempio AirBnB (09 - slide 51/54)]
-[SLIDES: 09 - slide 55 - 56]
+
+Il blocco delle **Key Activities** descrive le **attività più importanti che un'azienda deve fare per far funzionare il proprio Business Model**. Come le risorse chiave, anche le attività chiave sono necessarie per il funzionamento e la crescita dell'azienda, e dipendono dal modello scelto per la stessa (ad esempio, per un'azienda di software l'attività chiave principale sarà proprio lo sviluppo del software). Le principali categorie di attività chiave sono:
+- la **produzione**, dunque le attività che riguardano progettazione, realizzazione e consegna di un prodotto;
+- il **problem-solving**, dunque le attività necessarie a far emergere nuove soluzioni ai problemi specifici di un singolo cliente;
+- le **piattaforme** e le **reti**, dunque la creazione e il mantenimento di piattaforme.
+
 [TODO: Esempio Google (09 - slide 57/59)]
-[SLIDES: 09 - slide 60 - 61]
+
+Concludiamo la sezione dell'Infrastruttura con il blocco **Key Partnerships**, che descrive la **rete di fornitori e partner che un'azienda deve sviluppare per far funzionare il proprio modello di business**. Possiamo suddividere i tipi di partnerships possibili in 4 categorie:
+- **alleanze strategiche tra aziende non competitors**;
+- **coopoerazione tra aziende competitors**;
+- **joint ventures** per sviluppare nuovi business;
+- **relazioni acquirente-fornitore** per assicurarsi forniture affidabili.
+
+Le partnerships risultano fondamentali per diverse ragioni: intanto, **favoriscono l'ottimizzazione e le economie di scala**, in modo da evitare che una singola azienda possegga autonomamente tutte le risorse o svolga tutte le attività necessarie al proprio business; **riducono i rischi e l'incertezza**, in modo da avere più sicurezze; permettono di **acquisire particolari risorse e attività**.
+
 [TODO: Esempio AirBnB (09 - slide 62/65)]
-[SLIDES: 09 - slide 66/68]
+
+L'ultimo blocco che andremo ad analizzare è **Cost Structure**, che descrive **tutti i costi da sostenere per il funzionamento del Business Model**. In questo blocco, vengono esposti i costi più importanti per creare e fornire valore, mantenere le relazioni con i clienti, e generare ricavi; essi possono essere facilmente individuati e calcolati una volta definite le risorse chiave, le attività chiave e le partnerships chiave. Possiamo distinguere principalmente due classi di strutture dei costi:
+- **cost-driven**, ossia con focus sulla minimizzazione dei costi ovunque possibile (si può fare ciò utilizzando proposte di valore con prezzi bassi, automatizzando al massimo la produzione, e spingendo sull'outsourcing);
+- **value-driven**, ossia con meno focus sulla minimizzazione dei costi ma più sulla creazione di valore (solitamente si fa ciò tramite un elevato grado di personalizzazione dei servizi e proposte di valore "premium").
+
+Naturalmente, i costi di un'azienda possono essere divisi in **costi fissi**, ossia costi che rimangono costanti indipendentemente dai volumi di beni o servizi prodotti (stipendi, costi degli affitti, costi dei macchinari), e **costi variabili**, ossia costi che variano proporzionalmente ai volumi di beni o servizi prodotti. 
+
 [TODO: Esempio Google (09 - slide 69/72)]
 [TODO: Esempi completi Google e AirBnB (09 - slide 73/75)]
 ___
