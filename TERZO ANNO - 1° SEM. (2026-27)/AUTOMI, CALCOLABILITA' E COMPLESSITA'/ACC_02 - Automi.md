@@ -1,10 +1,8 @@
 Per poter affrontare nel dettaglio la teoria della computazione, partiamo dal modellare ciò su cui tale computazione avviene, ossia un computer. Naturalmente, analizzare teoricamente un computer effettivo risulterebbe fin troppo complesso, dunque in questi contesti si preferisce utilizzare dei cosiddetti "**modelli di computazione**". Un modello di computazione rappresenta, sostanzialmente, un'astrazione di un calcolatore, che può essere accurata in alcuni aspetti e meno in altri; per questo motivo, durante questo corso si vedranno diversi modelli di computazione, a seconda delle caratteristiche su cui ci si vorrà concentrare.
 
-Il primo modello di computazione che andremo ad analizzare, il più semplice, è il cosiddetto "**automa finito**", chiamato anche "**macchina a stati finiti**".
+## Automi finiti
 
-## Cos'è un automa finito?
-
-Un **automa finito** può essere utilizzato per **modellare un semplice computer** con una **quantità estremamente limitata di memoria**. 
+Il primo modello di computazione che andremo ad analizzare, il più semplice, è il cosiddetto "**automa finito**", chiamato anche "**macchina a stati finiti**". Un **automa finito** può essere utilizzato per **modellare un semplice computer** con una **quantità estremamente limitata di memoria**. 
 
 Per comprendere al meglio questo concetto, vediamo un **esempio concreto** prima di arrivare alla definizione formale: supponiamo, ad esempio, di avere a che fare con il **sistema di controllo di una porta automatica di sola entrata**. Il suo compito è di aprirsi quando rileva una persona che sta per attraversarne la soglia, e di rimanere aperta abbastanza da permettere a tale persona di arrivare dall'altra parte. Per svolgere queste due mansioni, saranno necessari due sensori, per cui possiamo schematizzare questo esempio nel modo seguente:
 
@@ -24,7 +22,7 @@ Ora, a partire da questo esempio, vediamo di generalizzare e di arrivare eventua
 
 ![[automa_esempio3.png]]
 
-I 3 nodi del diagramma sono detti "**stati**", e in questo esempio sono etichettati come $q_{1}$, $q_{2}$ e $q_{3}$. Tra questi, possiamo identificare $q_{1}$ come lo "**stato iniziale**" dell'automa, dato che presenta un arco entrante in esso ma non uscente da altri stati; al tempo stesso, possiamo identificare $q_{2}$ come lo "**stato accettante**", o "**stato finale**", dell'automa, dato che presenta un contorno doppio (uno stato accettante può apparire anche come un cerchio con l'interno colorato). Formalmente, infine, gli archi tra i vari stati si dicono "**transizioni**", e i valori annessi a ciascuna transizione sono i **valori di input** che provocano tale transizione.
+I 3 nodi del diagramma sono detti "**stati**", e in questo esempio sono etichettati come $q_{1}$, $q_{2}$ e $q_{3}$. Tra questi, possiamo identificare $q_{1}$ come lo "**stato iniziale**" dell'automa, dato che presenta un arco entrante in esso ma non uscente da altri stati; al tempo stesso, possiamo identificare $q_{2}$ come lo "**stato accettante**", o "**stato finale**", dell'automa, dato che presenta un contorno doppio (uno stato accettante può apparire anche come un cerchio con l'interno colorato). Formalmente, infine, gli archi tra i vari stati si dicono "**transizioni**", e i valori annessi a ciascuna transizione sono i **valori di input** che la provocano.
 
 In generale, **un automa finito prende in input una sequenza di simboli**, simboli che devono far parte di un **alfabeto $\Sigma$** (in questo esempio, l'alfabeto è $\Sigma=\{0,\,1\}$), e tali simboli vengono **letti uno alla volta, da sinistra verso destra**. Sono proprio tali simboli che, come nell'esempio della porta automatica, determinano le transizioni di stato dell'automa considerato. Ad esempio, se l'automa $M_{1}$ riceve in input la sequenza `1101`, avvengono le seguenti transizioni:
 1. l'automa parte dallo stato iniziale $q_{1}$;
@@ -56,13 +54,13 @@ In questo contesto, si dice che "**$M$ riconosce $A$**", oppure che "**$M$ accet
 $$\begin{cases} \delta^*(q,\,\epsilon)=\delta(q,\,\epsilon)\\ \delta^*(q,\,ax)=\delta^*(\delta(q,\,a),\,x) \end{cases}$$
 dove $\epsilon$ rappresenta la stringa vuota, $a\in \Sigma$ un singolo simbolo e $x\in \Sigma^*$ una stringa di simboli. Data tale definizione, il linguaggio riconosciuto da un DFA $M$, ossia $L(M)$, può essere definito come segue:
 $$L(M)=\{x\in\Sigma^*\,|\,\delta^*(q_{0},\,x)\in F\}$$
-Nel caso in cui un determinato automa non accetti alcuna sequenza in input, esso riconoscerà comunque un linguaggio $L$, semplicemente con $L(M)=\emptyset$.
+Nel caso in cui un determinato automa non accetti alcuna sequenza in input, esso riconoscerà comunque un linguaggio $L$, semplicemente corrispondente all'insieme vuoto ($L(M)=\emptyset$).
 ___
 ##### Esempi di automi finiti
 
 Riprendiamo l'automa visto in precedenza, $M_{1}$, che ricordiamo essere definito da tale diagramma di stato:
 
-![[automa_esempio5.png]]
+![[automa_esempio4.png]]
 
 Cerchiamo di formalizzare $M_{1}$ sulla base della definizione appena data. Costruiamo dunque la tupla $(Q,\,\Sigma,\,\delta,\,q_{0},\,F)$:
 - $Q$ è l'insieme degli stati di $M_{1}$, dunque sarà $\{q_{1},\,q_{2},\,q_{3}\}$;
@@ -70,7 +68,7 @@ Cerchiamo di formalizzare $M_{1}$ sulla base della definizione appena data. Cost
 - $\delta$ è una funzione definibile, in questo esempio, dalla seguente tabella:
 
 |         | 0       | 1       |
-| ------- | ------- | ------- |
+| :-----: | ------- | ------- |
 | $q_{1}$ | $q_{1}$ | $q_{2}$ |
 | $q_{2}$ | $q_{3}$ | $q_{2}$ |
 | $q_{3}$ | $q_{2}$ | $q_{2}$ |
@@ -91,7 +89,7 @@ In questo caso, abbiamo:
 - $\delta$ è definita dalla seguente tabella:
 
 |         | 0       | 1       |
-| ------- | ------- | ------- |
+| :-----: | ------- | ------- |
 | $q_{1}$ | $q_{1}$ | $q_{2}$ |
 | $q_{2}$ | $q_{1}$ | $q_{2}$ |
 
@@ -112,11 +110,11 @@ Vediamo un ultimo esempio, con l'automa $M_{4}$:
 
 ![[automa_esempio7.png]]
 
-In questo caso, si ha $Q=\{q_{0},\,q_{1},\,q_{2}\}$ e $\Sigma=\{(RESET),\,0,\,1,\,2\}$, con $q_{0}$ come stato iniziale e stato accettante. Seppur possa sembrare particolarmente complessa rispetto agli esempi visti finora, si tratta di un automa che svolge una mansione molto semplice: conserva al suo interno la somma parziale dei simboli che legge in input, modulo $3$ (se $M_{4}$ si trova in $q_{0}$ tale somma vale $0$, se si trova in $q_{1}$ tale somma vale $1$, e così via), e ogni volta che riceve il simbolo $(RESET)$ riporta il conto a $0$. Con questo chiarimento, diventa palese che $M_{4}$ accetta tutte le sequenze che risultano in una somma pari a $0\text{ mod }3$, ossia in una somma che è multipla di $3$.
+In questo caso, si ha $Q=\{q_{0},\,q_{1},\,q_{2}\}$ e $\Sigma=\{(RESET),\,0,\,1,\,2\}$, con $q_{0}$ come stato iniziale e stato accettante. Seppur possa sembrare particolarmente complessa rispetto agli esempi visti finora, si tratta di un automa che svolge una mansione molto semplice: conserva al suo interno la somma parziale dei simboli che legge in input, modulo $3$ (se $M_{4}$ si trova in $q_{0}$ tale somma vale $0$, se si trova in $q_{1}$ tale somma vale $1$, e così via), e ogni volta che riceve il simbolo $(RESET)$ riporta il conto a $0$. Con questo chiarimento, diventa palese che $M_{4}$ accetta tutte le sequenze che risultano in una somma che è multipla di $3$.
 ___
 ##### Definizione formale di computazione
 
-Finora, ci siamo occupati di definire, informalmente e poi formalmente, gli automi finiti, ma non abbiamo veramente fatto lo stesso per la **computazione**, la mansione effettivamente svolta da un automa. 
+Finora, ci siamo occupati di definire, informalmente e poi formalmente, gli automi finiti, ma non abbiamo veramente fatto lo stesso per la **computazione**, la mansione effettivamente svolta da un automa.
 
 Prima di fare ciò, introduciamo un concetto importante: la "**configurazione**". Formalmente, essa è una **coppia in $Q\times \Sigma^*$**, dunque una tupla $(q,\,x)$ contenente uno stato e una stringa di simboli; in parole povere, essa viene utilizzata per fornire una **"fotografia" dell'automa in un determinato momento**, dato che $q$ sarà lo stato corrente dell'automa, mentre $x$ sarà la porzione della sequenza di simboli di input che deve ancora essere letta e processata dall'automa. In particolare, la configurazione $(q_{0},\,w)$, dove $q_{0}$ è lo stato iniziale dell'automa e $w$ è l'intera sequenza di input, viene detta "**configurazione iniziale**". Ora, definire la configurazione ci permette di fare passi avanti verso la formalizzazione della computazione, dato che avere a disposizione le varie fotografie dei passi di computazione, insieme alla funzione di transizione $\delta$, ci permette di **mettere in relazione le varie configurazioni**: se l'automa $M$ si trova nella configurazione $(q,\,ax)$, e $\delta$ impone che leggere $a$ nello stato $q$ porti l'automa nello stato $p$, allora si sa già che la prossima configurazione di $M$ sarà proprio $(p,\,x)$. Formalmente, questo passaggio viene indicato con il simbolo di "**produzione**", ossia:
 $$(q,\,ax)\,\vdash_{M}\,(p,\,x)$$
@@ -193,7 +191,7 @@ Con le considerazioni fatte, possiamo costruire l'automa finito $E_{2}$:
 ___
 ## Operazioni regolari
 
-Una volta visti nel dettaglio gli [[ACC_02 - Automi#Cos'è un automa finito?|automi finiti]], e approfondito il concetto di broccolo, [[ACC_02 - Automi#Linguaggi|linguaggio]] e di [[ACC_02 - Automi#Definizione formale di computazione|linguaggio regolare]], studiamo le loro **proprietà**. Nella teoria della computazione, i linguaggi sono gli "oggetti di base", e abbiamo a disposizione vari strumenti per gestirli e modificarli. 
+Una volta visti nel dettaglio gli [[ACC_02 - Automi#Cos'è un automa finito?|automi finiti]], e approfondito il concetto di [[ACC_02 - Automi#Linguaggi|linguaggio]] e di [[ACC_02 - Automi#Definizione formale di computazione|linguaggio regolare]], studiamo le loro **proprietà**. Nella teoria della computazione, i linguaggi sono gli "oggetti di base", e abbiamo a disposizione vari strumenti per gestirli e modificarli. 
 
 ##### Esempi di operazioni regolari e dimostrazione della chiusura rispetto all'unione
 
