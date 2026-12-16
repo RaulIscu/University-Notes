@@ -193,20 +193,18 @@ ___
 
 Una volta visti nel dettaglio gli [[ACC_02 - Automi#Cos'è un automa finito?|automi finiti]], e approfondito il concetto di [[ACC_02 - Automi#Linguaggi|linguaggio]] e di [[ACC_02 - Automi#Definizione formale di computazione|linguaggio regolare]], studiamo le loro **proprietà**. Nella teoria della computazione, i linguaggi sono gli "oggetti di base", e abbiamo a disposizione vari strumenti per gestirli e modificarli. 
 
-##### Esempi di operazioni regolari e dimostrazione della chiusura rispetto all'unione
-
-Definiamo, per prima cosa, tre operazioni chiamate "**operazioni regolari**", e usiamole per studiare le proprietà dei linguaggi regolari.
+Definiamo, per prima cosa, alcune operazioni chiamate "**operazioni regolari**", e usiamole per studiare le proprietà dei linguaggi regolari.
 
 > Siano $A$ e $B$ due linguaggi, possiamo definire le seguenti **operazioni regolari**:
 > - **unione**, indicata dal simbolo $\cup$ e definita formalmente come $A\cup B=\{x\,|\,x\in A\,\lor\,x\in B\}$;
 > - **intersezione**, indicata dal simbolo $\cap$ e definita formalmente come $A\cap B=\{x\,|\,x\in A\,\land\,x\in B\}$;
 > - **complemento**, indicata dal simbolo $\overline{}$ e definita formalmente come $\overline{A}=\{x\,|\,x\not\in A\}$;
-> - **concatenazione**, indicata dal simbolo $\circ$ e definita formalmente come $A\circ B=\{xy\,|\,x\in A\,\land\,x\in B\}$;
+> - **concatenazione**, indicata dal simbolo $\circ$ e definita formalmente come $A\circ B=\{xy\,|\,x\in A\,\land\,y\in B\}$;
 > - **potenza**, definita formalmente in modo ricorsivo come
 >$$\begin{cases} L^0=\{\epsilon\}\\L^{n+1}=L^n \circ L\,\,\,\,\,\,\,\,\,\,\text{per }n\ge 0 \end{cases}$$
 > - **star**, indicata dal simbolo $^*$ e definita formalmente come $A^*=\{x_{1}x_{2}\dots x_{k}\,|\,k\ge 0,\,\text{ogni }x_{i}\in A\}$.
 
-In altre parole, presi due linguaggi $A$ e $B$: l'operazione di unione $A\cup B$ definisce un nuovo linguaggio che include **tutte le stringhe contenute almeno in uno dei due linguaggi operandi**; l'operazione di intersezione definisce un nuovo linguaggio che include **tutte le stringhe contenute in entrambi i linguaggi operandi**; l'operazione di complemento definisce un nuovo linguaggio che include **tutte le stringhe non contenute nel linguaggio operando**; l'operazione di concatenazione definisce un nuovo linguaggio che include **le stringhe generate anteponendo una stringa di $A$ a una stringa di $B$ in tutti i modi possibili**; l'operazione di potenza è un'operazione unaria, dato che opera su un singolo linguaggio, e definisce un nuovo linguaggio che include **le stringhe generate concatenando il linguaggio con sé stesso $n$ volte**; l'operazione star è un'operazione unaria, e definisce un nuovo linguaggio che include **tutte le possibili concatenazioni di stringhe di $A$**. In particolare, l'operazione star può anche essere vista come un'unione di potenze, infatti:
+In altre parole, presi due linguaggi $A$ e $B$: l'operazione di unione $A\cup B$ definisce un nuovo linguaggio che include **tutte le stringhe contenute almeno in uno dei due linguaggi operandi**; l'operazione di intersezione definisce un nuovo linguaggio che include **tutte le stringhe contenute in entrambi i linguaggi operandi**; l'operazione di complemento definisce un nuovo linguaggio che include **tutte le stringhe non contenute nel linguaggio operando**; l'operazione di concatenazione definisce un nuovo linguaggio che include **le stringhe generate anteponendo una stringa di $A$ a una stringa di $B$ in tutti i modi possibili**; l'operazione di potenza definisce un nuovo linguaggio che include **le stringhe generate concatenando il linguaggio con sé stesso $n$ volte**; l'operazione star definisce un nuovo linguaggio che include **tutte le possibili concatenazioni di stringhe di $A$**. In particolare, l'operazione star può anche essere vista come un'unione di potenze, infatti:
 $$L^*\,=\,\bigcup_{n\,\ge\,0}L^n\,=\,\{\epsilon\}\cup L\cup L^2\cup \,\dots$$
 Sarà utile, in questo contesto, definire anche il concetto di "**chiusura rispetto a un'operazione**".
 
@@ -214,7 +212,9 @@ Sarà utile, in questo contesto, definire anche il concetto di "**chiusura rispe
 
 Data questa definizione, vogliamo dimostrare che **i linguaggi regolari sono chiusi rispetto a tutte e sei le operazioni regolari**.
 
-Iniziamo con l'operazione di **unione**. Vogliamo dimostrare che, **avendo due linguaggi regolari $A_{1}$ e $A_{2}$, anche l'unione $A_{1}\cup A_{2}$ definisce un linguaggio regolare**. L'idea di fondo è questa: poiché $A_{1}$ e $A_{2}$ sono entrambi regolari, sappiamo che esiste un automa finito $M_{1}$ che riconosce $A_{1}$, e un altro automa $M_{2}$ che riconosce $A_{2}$, dunque vogliamo costruire, a partire da $M_{1}$ e $M_{2}$, un terzo automa finito $M$ che riconosca l'unione $A_{1}\cup A_{2}$; in altre parole, l'automa $M$ dovrà accettare qualsiasi input che verrebbe accettato da $M_{1}$ o da $M_{2}$. Un possibile approccio è fare in modo che $M$ simuli sia $M_{1}$ che $M_{2}$ sull'input che riceve, e accettare quest'ultimo se almeno una tra queste due simulazioni lo accettano. Queste simulazioni, però, devono avvenire contemporaneamente, dato che l'input non può essere letto per una di esse, riavvolto e poi riletto per l'altra. Dunque, immedesimandoci in $M$, le informazioni che dovremo memorizzare relativamente alle due simulazioni sono semplicemente lo stato in cui $M_{1}$ e $M_{2}$ si troverebbero se avessero letto l'input fino a quel punto: in altre parole, quella che deve essere memorizzata è sostanzialmente una coppia di stati. Supponendo che $M_{1}$ abbia $k_{1}$ stati, e che $M_{2}$ abbia $k_{2}$ stati, il numero delle possibili coppie di stati, ossia il numero di stati effettivi di $M$, sarà pari a $k_{1}\times k_{2}$. Per quanto riguarda gli stati accettanti di $M$, essi saranno tutti quelli relativi a una coppia di stati tale per cui $M_{1}$ o $M_{2}$ si trova in uno stato accettante. 
+##### Dimostrazione della chiusura rispetto all'unione
+
+Iniziamo con l'operazione di **unione**. Vogliamo dimostrare che, **avendo due linguaggi regolari $A_{1}$ e $A_{2}$, anche l'unione $A_{1}\cup A_{2}$ definisce un linguaggio regolare**. L'idea di fondo è questa: poiché $A_{1}$ e $A_{2}$ sono entrambi regolari, sappiamo che esiste un automa finito $M_{1}$ che riconosce $A_{1}$, e un altro automa $M_{2}$ che riconosce $A_{2}$, dunque vogliamo costruire, a partire da $M_{1}$ e $M_{2}$, un terzo automa finito $M$ che riconosca l'unione $A_{1}\cup A_{2}$; in altre parole, l'automa $M$ dovrà accettare qualsiasi input che verrebbe accettato da $M_{1}$ o da $M_{2}$. Un possibile approccio è fare in modo che $M$ simuli sia $M_{1}$ che $M_{2}$ sull'input che riceve, e accettare quest'ultimo se almeno una tra queste due simulazioni lo accettano. Queste simulazioni, però, devono avvenire contemporaneamente, dato che l'input non può essere letto per una di esse, riavvolto e poi riletto per l'altra. Dunque, immedesimandoci in $M$, le informazioni che dovremo memorizzare relativamente alle due simulazioni sono semplicemente lo stato in cui $M_{1}$ e $M_{2}$ si troverebbero se avessero letto l'input fino a quel punto: in altre parole, quella che deve essere memorizzata è sostanzialmente una coppia di stati. Supponendo che $M_{1}$ abbia $k_{1}$ stati, e che $M_{2}$ abbia $k_{2}$ stati, il numero delle possibili coppie di stati, ossia il numero di stati effettivi di $M$, sarà pari a $k_{1}\cdot k_{2}$. Per quanto riguarda gli stati accettanti di $M$, essi saranno tutti quelli relativi a una coppia di stati tale per cui $M_{1}$ o $M_{2}$ si trova in uno stato accettante. 
 
 Cerchiamo quindi di formalizzare quanto detto finora. Supponiamo, dati i due linguaggi $A_{1}$ e $A_{2}$, che $M_{1}=(Q_{1},\,\Sigma,\,\delta_{1},\,q_{1},\,F_{1})$ riconosca $A_{1}$ e che $M_{2}=(Q_{2},\,\Sigma,\,\delta_{2},\,q_{2},\,F_{2})$ riconosca $A_{2}$, e costruiamo l'automa $M=(Q,\,\Sigma,\,\delta,\,q_{0},\,F)$ che riconosca l'unione $A_{1}\cup A_{2}$. In base a quanto detto:
 - $Q=\{(r_{1},\,r_{2})\,|\,r_{1}\in Q_{1}\,\land\,r_{2}\in Q_{2}\}$, che è del resto un altro modo per denotare il prodotto cartesiano degli insiemi $Q_{1}$ e $Q_{2}$ (indicabile anche come $Q_{1}\times Q_{2}$), ossia l'insieme di tutte le coppie possibili di stati, dove il primo appartiene all'automa $M_{1}$ e il secondo a $M_{2}$;
@@ -231,7 +231,7 @@ Altre dimostrazioni, ad esempio quelle relative a concatenazione o a intersezion
 ___
 ## Non-determinismo
 
-Il **non-determinismo** è un concetto che ha avuto un forte impatto sulla teoria della computazione, e che per certi versi la rivoluziona. Finora, nel parlare di [[ACC_02 - Automi#Cos'è un automa finito?|DFA]], ossia di automi a stati finiti deterministici, ogni passo della computazione seguiva in modo univoco dal passo precedente, dunque quando l'automa si trovava in un determinato stato e leggeva un simbolo in input, lo stato successivo era determinato in modo certo e univoco. È proprio qui che sta il "**determinismo**", dei DFA. La differenza nel non-determinismo sta proprio in come l'automa passa da uno stato all'altro: in un **NFA**, o **Non-Deterministic Finite-State Automaton**, a partire da un determinato stato e ricevendo un determinato input **si può transitare "non-deterministicamente" in un insieme di stati**.
+Il **non-determinismo** è un concetto che ha avuto un forte impatto sulla teoria della computazione, e che per certi versi la rivoluziona. Finora, nel parlare di [[ACC_02 - Automi#Cos'è un automa finito?|DFA]], ossia di automi a stati finiti deterministici, ogni passo della computazione seguiva in modo univoco dal passo precedente, dunque quando l'automa si trovava in un determinato stato e leggeva un simbolo in input, lo stato successivo era determinato in modo certo e univoco. È proprio qui che sta il "**determinismo**" dei DFA. La differenza nel non-determinismo sta proprio in come l'automa passa da uno stato all'altro: in un **NFA**, o **Non-Deterministic Finite-State Automaton**, a partire da un determinato stato e ricevendo un determinato input **si può transitare "non-deterministicamente" in un insieme di stati**.
 
 In generale, **il non-determinismo rappresenta una generalizzazione del determinismo**, il che implica che **ogni DFA è anche un NFA**. Ciò detto, tipicamente un NFA presenta alcune caratteristiche peculiari, che non troviamo nei DFA. 
 
@@ -270,7 +270,7 @@ Come fatto per i DFA, anche per gli NFA possiamo introdurre il concetto di **con
 $$(q,\,ax)\,\vdash_{M}\,(p,\,x)$$
 In questo caso, però, la relazione vale se e solo se $p \in \delta(q,\,a)$, e non se i due membri coincidono (questo perché, tecnicamente, negli NFA $\delta(q,\,a)$ è un insieme di stati, non uno stato unico). Come abbiamo fatto in precedenza, anche stavolta è possibile estendere la relazione $\vdash_{M}$ in $\vdash_{M}^*$, e si ha che **la relazione $\vdash_{M}^*$ è riflessiva e transitiva**. Dunque, **la definizione formale di computazione rimane pressoché invariata**.
 
-In generale, **[[ACC_02 - Automi#Trasformare un NFA in un DFA|ogni NFA può essere trasformato in un DFA equivalente]]**, ma costruire un NFA è spesso più facile, o perlomeno più semplice.
+In generale, **[[ACC_02 - Automi#Trasformare un NFA in un DFA|ogni NFA può essere trasformato in un DFA equivalente]]**, ma costruire un NFA è spesso più semplice.
 ___
 ##### Linguaggi regolari tra NFA e DFA
 
@@ -283,10 +283,10 @@ Definiamo i **[[ACC_02 - Automi#Linguaggi|linguaggi regolari]] per gli NFA** nel
 $$\mathcal{L}(NFA)=\mathcal{L}(DFA)=REG$$
 Per dimostrare tale equivalenza, conviene dividere il procedimento in due parti ben distinte, ossia:
 $$\mathcal{L}(NFA)\supseteq\mathcal{L}(DFA)\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\mathcal{L}(NFA)\subseteq\mathcal{L}(DFA)$$
-Il primo verso, ossia che **$\mathcal{L}(DFA)$ sia un sottoinsieme di $\mathcal{L}(DFA)$**, è in realtà di banale dimostrazione: sappiamo che, per definizione, gli NFA rappresentano una generalizzazione dei DFA, o meglio che quest'ultimi consistono in un caso particolare di NFA, il che implica che lo stesso vale per i linguaggi riconosciuti da queste due categorie di automi.
+Il primo verso, ossia che **$\mathcal{L}(DFA)$ sia un sottoinsieme di $\mathcal{L}(NFA)$**, è in realtà di banale dimostrazione: sappiamo che, per definizione, gli NFA rappresentano una generalizzazione dei DFA, o meglio che quest'ultimi consistono in un caso particolare di NFA, il che implica che lo stesso vale per i linguaggi riconosciuti da queste due categorie di automi.
 
 Il secondo verso andrà, invece, formalmente dimostrato. L'idea alla base della nostra dimostrazione sarà la seguente: considerando un generico NFA $N=(Q_{N},\,\Sigma,\,\delta_{N},\,q_{0}^N,\,F_{N})$ che riconosca un determinato linguaggio $L$, vogliamo costruire un generico DFA $D=(Q_{D},\,\Sigma,\,\delta_{D},\,q_{0}^D,\,F_{D})$ che riconosca il medesimo linguaggio. Per fare ciò, il DFA $D$ dovrà essere in grado di tenere traccia di tutti i possibili [[ACC_02 - Automi#Definizione di NFA e differenze con i DFA|cammini di computazione]] esplorati dall'NFA $N$. Per semplicità, iniziamo questa costruzione supponendo che non ci siano $\epsilon$-archi (la dimostrazione verrà completata in seguito, aggiungendoli alle supposizioni che stiamo per fare):
-- **l'insieme $Q_{D}$ degli stati di $D$**, dato che quest'ultimo dovrà tenere traccia di tutti i possibili cammini di computazione di $N$, **coinciderà con l'insieme $\mathcal{P}(Q_{N})$** (in altre parole, **ogni stato di $D$ corrisponde a un insieme di stati di $N$**);
+- **l'insieme $Q_{D}$ degli stati di $D$**, dato che quest'ultimo dovrà tenere traccia di tutti i possibili cammini di computazione di $N$, **coinciderà con l'insieme $\mathcal{P}(Q_{N})$** (in altre parole, **ogni stato di $D$ corrisponde a un possibile insieme di stati di $N$**);
 - l'alfabeto $\Sigma$ rimane identico;
 - **la funzione di transizione $\delta_{D}$** è definita come segue: 
 $$\delta_{D}:Q_{D}\times \Sigma\to F_{D}\,\,\,\,\,\,\,\,\,\,\delta_{D}(R,\,a)=\bigcup_{r\,\in\,R}\delta_{N}(r,\,a)$$
@@ -336,7 +336,7 @@ L'automa ottenuto può essere semplificato osservando che nessun arco di transiz
 
 ![[nfa_to_dfa_esempio2.png]]
 ___
-## Chiusura rispetto alle operazioni regolari (continua)
+## Operazioni regolari (continua)
 
 [[ACC_02 - Automi#Esempi di operazioni regolari e dimostrazione della chiusura rispetto all'unione|In precedenza]], ci eravamo fermati nel dimostrare la chiusura dei linguaggi regolari rispetto alle operazioni considerate per l'eccessiva complessità delle prove utilizzando automi deterministici. Tuttavia, ora che è stato introdotto il [[ACC_02 - Automi#Non-determinismo|non-determinismo]] e l'NFA, tali dimostrazioni potranno essere esposte molto più semplicemente.
 
@@ -344,8 +344,51 @@ ___
 
 Come prima cosa, torniamo a dimostrare la **chiusura rispetto all'operazione di unione**, ma stavolta facciamolo **tramite NFA** piuttosto che tramite DFA.
 
+Ricordiamo lo scopo della dimostrazione dal punto di vista formale. Si vuole dimostrare che, avendo due linguaggi regolari $A_{1}$ e $A_{2}$, anche l'unione $A_{1}\cup A_{2}$ è regolare. Per questa nuova dimostrazione, l'idea alla base sarà pressoché la medesima della prima: poiché $A_{1}$ e $A_{2}$ sono entrambi regolari, sappiamo che esiste un NFA $N_{1}$ che riconosce $A_{1}$, e un altro NFA $N_{2}$ che riconosce $A_{2}$, dunque vogliamo costruire, a partire da $N_{1}$ e $N_{2}$, un terzo NFA $N$ che riconosca l'unione $A_{1}\cup A_{2}$; in altre parole, l'automa $N$ dovrà accettare qualsiasi input che verrebbe accettato da $N_{1}$ o da $N_{2}$. Fare ciò lavorando con NFA sarà molto più semplice e intuitivo rispetto ai DFA: $N$, infatti, avrà semplicemente come stato iniziale un nuovo stato che si dirama subito negli stati iniziali di $N_{1}$ ed $N_{2}$ tramite $\epsilon$-archi, e questi ultimi verranno conservati invariati all'interno di $N$. Per capire meglio cosa stiamo dicendo, si consideri la seguente rappresentazione grafica:
+
+![[chiusura_unione_nfa.png]]
+
+In questo modo, sfruttando il non-determinismo, sarà possibile eseguire sia $N_{1}$ che $N_{2}$ simultaneamente. Vediamo di formalizzare quanto detto finora. Partendo da $N_{1}=(Q_{1},\,\Sigma,\,\delta_{1},\,q_{1},\,F_{1})$ che riconosce il linguaggio $A_{1}$, e da $N_{2}=(Q_{2},\,\Sigma,\,\delta_{2},\,q_{2},\,F_{2})$ che riconosce il linguaggio $A_{2}$, costruiamo il nuovo NFA $N=(Q,\,\Sigma,\,\delta,\,q_{0},\,F)$ che riconosca il linguaggio $A_{1}\cup A_{2}$, tale per cui:
+- $Q=\{q_{0}\}\cup Q_{1}\cup Q_{2}$, dunque gli stati di $N$ sono tutti gli stati di $N_{1}$ e $N_{2}$, con l'aggiunta di un nuovo stato iniziale $q_{0}$;
+- la funzione di transizione $\delta$ è definita nel modo seguente:
+$$\delta(q,\,a)=\begin{cases} \delta_{1}(q,\,a) & \text{se }q\in Q_{1} \\ \delta_{2}(q,\,a) & \text{se }q\in Q_{2} \\ \{q_{1},\,q_{2}\} & \text{se }q=q_{0}\text{ e }a=\epsilon \\ \emptyset & \text{se }q=q_{0}\text{ e }a\neq \epsilon \end{cases}$$
+- $q_{0}$ è, come appena detto, lo stato iniziale di $N$;
+- $F=F_{1}\cup F_{2}$, dunque gli stati accettanti di $N$ sono tutti gli stati accettanti di $N_{1}$ e $N_{2}$, in modo che $N$ accetti se accetta almeno uno tra $N_{1}$ e $N_{2}$.
+___
+##### Chiusura rispetto alla concatenazione tramite NFA
+
+Passiamo, ora, al dimostrare la **chiusura rispetto all'operazione di concatenazione**, e per farlo affidiamoci sempre agli **NFA**. Vogliamo, dunque, dimostrare che avendo due linguaggi regolari $A_{1}$ e $A_{2}$, anche il linguaggio $A_{1} \circ A_{2}$ è regolare.
+
+L'idea di base è analoga agli approcci utilizzati finora: poiché $A_{1}$ e $A_{2}$ sono entrambi regolari, sappiamo che esiste un NFA $N_{1}$ che riconosce $A_{1}$, e un altro NFA $N_{2}$ che riconosce $A_{2}$, dunque vogliamo costruire, a partire da $N_{1}$ e $N_{2}$, un terzo NFA $N$ che riconosca la concatenazione $A_{1}\circ A_{2}$; in altre parole, l'automa $N$ dovrà accettare qualsiasi input divisibile in due sezioni tali per cui la prima sia accettata da $N_{1}$ e la seconda da $N_{2}$. Per fare ciò, **poniamo come stato iniziale di $N$ lo stato iniziale di $N_{1}$**, dato che la computazione dovrà partire proprio da lui; poi, **a partire dagli stati accettanti di $N_{1}$ usciranno degli $\epsilon$-archi diretti nello stato iniziale di $N_{2}$**, in modo che la computazione si possa diramare in $N_{2}$ ogni volta che $N_{1}$ si trova in uno stato accettante (ciò implica che si è trovata una prima sezione di input accettata da $N_{1}$, dunque si potrà computare sulla seconda sezione, che sarà competenza di $N_{2}$); infine, **gli stati accettanti di $N$ saranno gli stati accettanti di $N_{2}$**, dunque $N$ accetterà la sequenza in input solamente se anche $N_{2}$ finirà per accettare la sua sezione della stessa. Per capire meglio cosa stiamo dicendo, si consideri la seguente rappresentazione grafica:
+
+![[chiusura_concatenazione_nfa.png]]
+
+Vediamo di formalizzare quanto detto finora. Partendo da $N_{1}=(Q_{1},\,\Sigma,\,\delta_{1},\,q_{1},\,F_{1})$ che riconosce il linguaggio $A_{1}$, e da $N_{2}=(Q_{2},\,\Sigma,\,\delta_{2},\,q_{2},\,F_{2})$ che riconosce il linguaggio $A_{2}$, costruiamo il nuovo NFA $N=(Q,\,\Sigma,\,\delta,\,q_{1},\,F_{2})$ che riconosca il linguaggio $A_{1}\circ A_{2}$, tale per cui:
+- $Q=Q_{1}\cup Q_{2}$, dunque gli stati di $N$ sono tutti gli stati di $N_{1}$ e $N_{2}$;
+- la funzione di transizione $\delta$ è definita nel modo seguente:
+$$\delta(q,\,a)=\begin{cases} \delta_{1}(q,\,a) & \text{se }q\in Q_{1}\text{ e }q\not\in F_{1} \\ \delta_{1}(q,\,a) & \text{se }q\in F_{1} \text{ e }a\neq \epsilon \\ \delta_{1}(q,\,a)\cup\{q_{2}\} & \text{se }q\in F_{1}\text{ e }a=\epsilon \\ \delta_{2}(q,\,a) & \text{se }q\in Q_{2} \end{cases}$$
+- $q_{1}$ coincide con lo stato iniziale di $N_{1}$;
+- $F_{2}$ coincide con l'insieme degli stati accettanti di $F_{2}$.
+___
+##### Chiusura rispetto alla star tramite NFA
+
+Terminiamo il capitolo sulle operazioni regolari dimostrando la **chiusura rispetto all'operazione star**, nuovamente tramite NFA. Vogliamo, dunque, dimostrare che avendo un linguaggio regolare $A_{1}$, anche il linguaggio $A_{1}^*$ è regolare.
+
+Poiché $A_{1}$ è regolare, sappiamo che esiste un NFA $N_{1}$ che riconosce $A_{1}$, dunque vogliamo costruire a partire da esso un nuovo NFA $N$ che riconosca che riconosca la star $A_{1}^*$; in altre parole, l'automa $N$ dovrà accettare qualsiasi input divisibile in un certo numero di sezioni tali per cui ognuna di esse venga accettata da $N_{1}$. Per fare ciò, basterà **modificare $N_{1}$ aggiungendo $\epsilon$-archi uscenti dai suoi stati accettanti e diretti nel suo stato iniziale**: in questo modo, una volta che la computazione giunge al termine di una sezione di input accettata da $N_{1}$, $N$ ricomincerà da capo e verificherà che lo stesso accada per la successiva sezione. Un ulteriore accorgimento da fare è **aggiungere a $N$ un nuovo stato iniziale che sia anche uno stato accettante, da cui parte un $\epsilon$-arco diretto nello stato iniziale di $N_{1}$**: in questo modo, si permette a $N$ di accettare la stringa vuota $\epsilon$, input che fa sempre parte di un linguaggio generato da un'operazione star. Per capire meglio cosa stiamo dicendo, si consideri la seguente rappresentazione grafica:
+
+![[chiusura_star_nfa.png]]
+
+Vediamo di formalizzare quanto detto finora. Partendo da $N_{1}=(Q_{1},\,\Sigma,\,\delta_{1},\,q_{1},\,F_{1})$ che riconosce il linguaggio $A_{1}$, costruiamo il nuovo NFA $N=(Q,\,\Sigma,\,\delta,\,q_{0},\,F)$ che riconosca il linguaggio $A_{1}^*$, tale per cui:
+- $Q=\{q_{0}\}\cup Q_{1}$, dunque gli stati di $N$ sono tutti gli stati di $N_{1}$, con l'aggiunta di un nuovo stato iniziale $q_{0}$;
+- la funzione di transizione $\delta$ è definita nel modo seguente:
+$$\delta(q,\,a)=\begin{cases} \delta_{1}(q,\,a) & \text{se }q\in Q_{1}\text{ e }q\not\in F_{1} \\ \delta_{1}(q,\,a) & \text{se }q\in F_{1}\text{ e }a\neq \epsilon \\ \delta_{1}(q,\,a)\cup\{q_{1}\} & \text{se }q\in F_{1}\text{ e }a=\epsilon \\ \{q_{1}\} & \text{se }q=q_{0}\text{ e }a=\epsilon \\ \emptyset & \text{se }q=q_{0}\text{ e }a\neq \epsilon \end{cases}$$
+- $q_{0}$ è, come appena detto, lo stato iniziale di $N$;
+- $F=\{q_{0}\}\cup F_{1}$, dunque gli stati accettanti di $N$ sono tutti gli stati accettanti di $N_{1}$, con l'aggiunta di $q_{0}$.
+___
+## Espressioni regolari
 
 
-[TODO: Dimostrazione della chiusura rispetto all'unione con NFA (Lezione 4, pag. 5)]
-[Libro: pag. 44]
+
+[APPUNTI: Lezione 4, pag. 11]
+[LIBRO: pag. 46/52]
 ___
