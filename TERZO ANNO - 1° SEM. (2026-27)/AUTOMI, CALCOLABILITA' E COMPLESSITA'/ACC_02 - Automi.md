@@ -387,8 +387,157 @@ $$\delta(q,\,a)=\begin{cases} \delta_{1}(q,\,a) & \text{se }q\in Q_{1}\text{ e }
 ___
 ## Espressioni regolari
 
+Così come in aritmetica, utilizzando numeri e operazioni, è possibile costruire varie espressioni, allo stesso modo nella teoria della computazione è possibile, utilizzando **simboli e [[ACC_02 - Automi#Operazioni regolari|operazioni regolari]]**, costruire varie "**espressioni regolari**". Possiamo vedere le espressioni regolari come una sorta di **generalizzazione compressa di un determinato linguaggio**: sostanzialmente, il valore di un espressione regolare coincide con un determinato linguaggio, dunque con un determinato insieme di possibili stringhe di simboli generate proprio a partire da tale espressione regolare. Per comprendere meglio quanto appena detto, vediamo un primo esempio con la seguente espressione regolare:
+$$(0\cup 1)0^*$$
+Il valore di questa espressione regolare è il linguaggio che consiste di tutte le stringhe che iniziano con uno $0$ o con un $1$, e che proseguono con un qualsiasi numero di $0$. È possibile ottenere questo risultato semplicemente **scomponendo l'espressione regolare nelle sue parti**: i simboli $0$ e $1$ possono essere visti come gli insiemi $\{0\}$ e $\{1\}$, dunque la notazione $(0\cup 1)$ denota l'insieme $\{0\}\cup \{1\}=\{0,\,1\}$; successivamente, $0^*$ può essere visto come l'insieme $\{0\}^*$, dunque come l'insieme di tutte le stringhe contenenti solamente un numero qualsiasi di $0$; per completare il quadro, è sottinteso tra le due parti appena analizzate il simbolo della concatenazione ($\circ$), che connette le due stringhe per ottenere il valore dell'intera espressione regolare.
 
+Un altro esempio può essere l'espressione regolare:
+$$(0\cup 1)^*$$
+[TODO: Esempio (LIBRO: pag. 46)]
 
-[APPUNTI: Lezione 4, pag. 11]
-[LIBRO: pag. 46/52]
+Così come in aritmetica, anche nelle espressioni regolari c'è un **ordine di precedenza tra le operazioni**: a meno di parentesi che impongano il contrario, le operazioni regolari dovranno essere eseguite nel seguente ordine:
+1. **star**;
+2. **concatenazione**;
+3. **unione**.
+
+##### Definizione formale di espressione regolare
+
+> Diciamo che $R$ è un'**espressione regolare** sull'alfabeto $\Sigma$ (appartenente, dunque, all'insieme $re(\Sigma)$) se $R$ consiste in una delle seguenti:
+> 1. $a$, per qualche simbolo $a\in \Sigma$;
+> 2. $\epsilon$;
+> 3. $\emptyset$;
+> 4. $(R_{1}\cup R_{2})$, con $R_{1},\,R_{2}\in re(\Sigma)$;
+> 5. $(R_{1}\circ R_{2})$, con $R_{1},\,R_{2}\in re(\Sigma)$;
+> 6. $(R_{1})^*$, con $R_{1}\in re(\Sigma)$.
+
+In altre parole, i punti $1$ e $2$ rappresentano, rispettivamente, i linguaggi $\{a\}$ e $\{\epsilon\}$; il punto $3$ rappresenta il linguaggio vuoto, dunque non contenente alcuna stringa; i punti $4$, $5$ e $6$ rappresentano i linguaggi ottenuti prendendo l'unione o la concatenazione dei linguaggi $R_{1}$ ed $R_{2}$, o lo star del linguaggio $R_{1}$. La definizione appena fornita è una "**definizione induttiva**", dato che $R_{1}$ e $R_{2}$ sono sempre espressioni più piccole di $R$. Per comodità, da ora in poi indicheremo con $R^+$ il linguaggio generato dall'espressione $RR^*$: mentre $R^*$ contiene tutte le stringhe che sono concatenazione di 0 o più stringhe di $R$, il linguaggio $R^+$ contiene dunque tutte le stringhe che sono concatenazione di almeno una stringa di $R$; possiamo, dunque, affermare che $R^+\cup \epsilon=R^*$. Denotiamo, poi, con $R^k$ la concatenazione di $k$ stringhe di $R$.
+
+Per distinguere tra un'espressione regolare $R$ e il linguaggio che descrive, indichiamo con **$L(R)$** il **linguaggio associato ad $R$**.
+
+Vediamo una serie di ulteriori esempi di espressioni regolari associate ai linguaggi che generano, in modo da capire meglio come funziona tale passaggio (assumiamo di avere un alfabeto $\Sigma=\{0,\,1\}$):
+$$\begin{align} & 0^*10^* = \{w\,|\,w \text{ contiene un solo }1\} \\ & \Sigma^*1\Sigma^* = \{w\,|\,w\text{ contiene almeno un }1\} \\ & \Sigma^*001\Sigma^* = \{w\,|\,w\text{ contiene al suo interno la sotto-stringa }001\} \\ & 1^*(01^+)^* = \{w\,|\,\text{ogni }0\text{ contenuto in }w\text{ è seguito da almeno un }1\} \\ & (\Sigma \Sigma)^*=\{w\,|\,w\text{ è una stringa di lunghezza pari}\} \\ & (\Sigma \Sigma \Sigma)^* = \{w\,|\,\text{la lunghezza di }w\text{ è un multiplo di }3\} \\ & 01\cup 10 = \{01,\,10\} \\ & 0\Sigma^*0\cup 1 \Sigma^*1\cup 0 \cup 1 = \{w\,|\,w\text{ inizia e termina con lo stesso simbolo}\} \\ & (0\cup \epsilon)1^* = 01^*\cup 1^* \\ & (0\cup \epsilon)(1\cup \epsilon) = \{\epsilon,\,0,\,1,\,01\} \\ & 1^*\emptyset = \emptyset \\ & \emptyset^* = \{\epsilon\} \end{align}$$
+
+Considerando una qualsiasi espressione regolare $R$, valgono le seguenti identità:
+- $R\cup \emptyset = R$, ossia **aggiungere il linguaggio vuoto a un qualsiasi altro linguaggio non modifica quest'ultimo**;
+- $R\circ \epsilon = R$, ossia **concatenare la stringa vuota a una qualsiasi altra stringa non modifica quest'ultima**;
+- **$R\cup \epsilon$ può non essere uguale a $R$**;
+- **$R\circ \emptyset$ può non essere uguale a $R$**.
+___
+##### Equivalenza tra espressioni regolari e automi finiti
+
+Come abbiamo anticipato più volte, **ogni espressione regolare descrive un determinato linguaggio**. È possibile, a tal fine, dimostrare che **ogni espressione regolare può essere trasformata in un [[ACC_02 - Automi#Automi finiti|automa finito]] che riconosce il linguaggio descritto dalla stessa**, e viceversa; in altre parole, queste due parti risultano essere sostanzialmente equivalenti nella loro potenza descrittiva, ed è dimostrabile perciò il seguente teorema:
+
+> **Un linguaggio è regolare se e solo se esiste un'espressione regolare che lo descrive.**
+
+Tale teorema deriva proprio da quanto appena detto: essendo un linguaggio definibile "regolare" se e solo se esiste un automa che lo accetta, ed essendo un automa equivalente a una determinata espressione regolare, per fare in modo che un linguaggio possa essere regolare dovrà esistere un'espressione regolare che lo descrive. 
+
+**Scomponiamo il teorema principale**, basato su una doppia implicazione, **nelle due implicazioni che lo definiscono**, e dimostriamo ciascuna di esse singolarmente, partendo dalla seguente:
+
+> Se un linguaggio è descritto da un'espressione regolare, allora esso è regolare.
+
+Per dimostrare quest'affermazione, l'idea alla base è quella di **trasformare un'espressione regolare generica $R$**, che descriva un linguaggio $L(R)=A$, **in un [[ACC_02 - Automi#Non-determinismo|NFA]] $N$** che riconosca $A$, o in altre parole tale per cui $L(N)=L(R)=A$. Per conseguire tale obiettivo, scomponiamolo nelle 6 casistiche distinte dalla [[ACC_02 - Automi#Definizione formale di espressione regolare|definizione di espressione regolare]] fornita poco fa:
+-  nel caso in cui $R=a$ per qualche $a\in \Sigma$, si avrà che $L(R)=\{a\}$, e un NFA $N$ che riconosca tale linguaggio può essere semplicemente il seguente:
+      
+      ![[dim_equivalenza_regexautomi_1.png]]
+
+- nel caso in cui $R=\epsilon$, si avrà che $L(R)=\{\epsilon\}$, e un NFA $N$ che riconosca tale linguaggio può essere semplicemente il seguente:
+
+     ![[dim_equivalenza_regexautomi_2.png]]
+
+- nel caso in cui $R=\emptyset$, si avrò che $L(R)=\emptyset$, e un NFA $N$ che riconosca tale linguaggio può essere semplicemente il seguente:
+
+     ![[dim_equivalenza_regexautomi_3.png]]
+
+- per gli altri tre casi, dunque rispettivamente quelli in cui $R=R_{1}\cup R_{2}$, $R=R_{1}\circ R_{2}$ e $R = R_{1}^*$, si potranno utilizzare le costruzioni date nelle dimostrazioni relative alla [[ACC_02 - Automi#Operazioni regolari (continua)|chiusura dei linguaggi regolari rispetto alle operazioni regolari]], nel senso che si potrà costruire l'NFA $N$ equivalente a $R$ a partire dagli NFA $N_{1}$ e $N_{2}$ relativi, rispettivamente, a $R_{1}$ e $R_{2}$.
+
+Avendo dimostrato che esiste un automa che riconosca il linguaggio descritto da un'espressione regolare in tutti i casi possibili di quest'ultima, l'ipotesi è così dimostrata. 
+
+[TODO: Esempi di trasformazione di espressioni regolari in NFA (LIBRO: pag. 48 - 49)]
+
+Manca ora da dimostrare la seconda implicazione che compone il teorema iniziale, ossia:
+
+> Se un linguaggio è regolare, allora è descritto da un'espressione regolare.
+
+Stavolta, l'idea alla base di questa dimostrazione sarà la seguente: sapendo che il linguaggio $A$ è regolare, sappiamo perciò che esiste un automa che lo accetta; il nostro obiettivo sarà, dunque, trasformare tale automa in un'espressione regolare. Per fare ciò, passeremo per un nuovo tipo di automa: il **GNFA**, o "**Generalized Non-Deterministic Finite Automaton**", che consiste semplicemente in **un NFA nel quale gli archi di transizione possono avere anche espressioni regolari come etichette**, invece che solamente simboli dell'alfabeto $\Sigma$ e la stringa vuota $\epsilon$. Dunque, dal punto di vista della computazione, la principale differenza tra un GNFA e un normale NFA è che **il GNFA legge i simboli in input a blocchi**, e non necessariamente uno alla volta, e percorre un arco di transizione se legge un blocco di simboli che formano una stringa descritta dall'espressione regolare associata a tale arco. Ricordiamo, poi, che ovviamente il GNFA è non deterministico, dunque per sua natura **potrà avere diversi modi di elaborare la medesima stringa di simboli in input**. Infine, come per gli altri automi visti finora, un GNFA accetta il suo input se la sua computazione può far sì che esso si trovi in uno stato accettante al termine della sequenza di simboli in input. Un esempio di GNFA può essere il seguente:
+
+![[gnfa_esempio.png]]
+
+Per comodità, nella nostra trattazione, utilizzeremo GNFA che abbiano sempre le seguenti caratteristiche:
+- **lo stato iniziale ha archi di transizione uscenti verso tutti gli altri stati**, ma **nessun arco di transizione entrante**;
+- **esiste un solo stato accettante**, ed esso presenta **solo archi di transizione entranti** ma nessun arco di transizione uscente;
+- **lo stato iniziale non può coincidere con lo stato accettante**;
+- eccetto per lo stato iniziale e lo stato accettante, **è presente uno e un solo arco di transizione per ogni coppia ordinata di stati possibile**, e anche **archi di transizione che vanno da ogni stato in sé stesso** (per semplicità, d'ora in poi chiameremo tali archi "**autoanelli**").
+
+Formalizzando quanto detto finora:
+
+>  Un **automa finito non-deterministico generalizzato**, o "**GNFA**" (Generalized Non-Deterministic Finite Automaton), è una tupla $(Q,\,\Sigma,\,\delta,\,q_{start},\,q_{accept})$, dove:
+> - **$Q$** è un insieme finito chiamato "**insieme degli stati**";
+> - **$\Sigma$** è un insieme finito chiamato "**alfabeto**";
+> - **$\delta:(Q\,/\,\{q_{accept}\})\times(Q\,/\,\{q_{start}\})\to \mathcal{R}$** è una "**funzione di transizione**";
+> - **$q_{start}\in Q$** è lo **stato iniziale**;
+> - **$q_{accept}\in Q$** è lo **stato accettante**.
+
+Approfondiamo meglio la definizione di **funzione di transizione per i GNFA**, che rappresenta la maggiore differenza rispetto alle definizioni degli altri automi visti finora. Essa ha la seguente firma:
+$$\delta:(Q \, / \, \{q_{accept}\})\times (Q\, /\, \{q_{start}\})\to \mathcal{R}$$
+Il simbolo $\mathcal{R}$ rappresenta l'insieme di tutte le espressioni regolari generabili a partire dall'alfabeto $\Sigma$ (insieme denotato finora con $re(\Sigma)$), mentre $q_{accept}$ e $q_{start}$, come abbiamo appena visto, rappresentano rispettivamente lo stato accettante e lo stato iniziale del GNFA. Dunque, se $\delta(q_{i},\,q_{j})=R$, vorrà dire che l'arco di transizione che va dallo stato $q_{i}$ allo stato $q_{j}$ avrà come etichetta l'espressione regolare $R$. Si noti dunque come, a differenza delle funzioni di transizione utilizzate per [[ACC_02 - Automi#Automi finiti|DFA]] ed NFA, **la funzione $\delta$ nei GNFA è più un sistema di etichettatura dell'automa** e non una "regola di movimento": piuttosto che determinare la destinazione della transizione in base a stato di partenza e input, stavolta $\delta$ ci permette di **identificare le espressioni regolari che regolano tali transizioni, avendo noti gli stati da collegare** (ciò è, del resto, coerente con la definizione di funzione, dato che come detto in precedenza vi è uno e un solo arco di transizione per ogni coppia ordinata di stati possibile).
+
+Ora, avendo ben chiaro il funzionamento dei GNFA, siamo pronti a procedere nella nostra dimostrazione, partendo con il **trasformare un DFA in un GNFA**. L'obiettivo dei prossimi passaggi sarà dunque **trasformare il DFA in una struttura più rigida e uniforme** (il GNFA, appunto), e al tempo stesso **mantenere inalterato il linguaggio riconosciuto dal DFA di partenza**. Tali passaggi sono:
+1. **aggiungere un nuovo stato iniziale, con un $\epsilon$-arco uscente verso il vecchio stato iniziale**, in modo che venga rispettato il vincolo che impone che lo stato iniziale non possa avere archi di transizione entranti;
+2. **aggiungere un nuovo stato accettante, con $\epsilon$-archi entranti dai vecchi stati accettanti**, in modo che venga rispettato il vincolo che impone che ci sia un solo stato accettante, e che quest'ultimo non abbia archi di transizione uscenti;
+3. **sostituire etichette multiple o archi di transizione multipli tra la stessa coppia di stati con l'unione tra di essi** (in altre parole, se un arco tra due stati ha più etichette, o se ci sono più archi che collegano gli stessi due stati nella stessa direzione, si dovrà sostituire il tutto con un solo arco la cui etichetta sarà l'unione delle etichette), in modo che venga rispettato il vincolo che impone che a ogni coppia ordinata di stati corrisponda uno e un solo arco di transizione;
+4. **aggiungere archi con etichetta $\emptyset$ tra gli stati non collegati**, in modo che venga rispettato il vincolo che impone che siano presenti archi di transizione tra ogni coppia ordinata di stati possibile, inclusi gli autoanelli (ciò non altererà il linguaggio riconosciuto dall'automa, dato che un arco etichettato con $\emptyset$ non potrà mai essere attraversato).
+
+Ora che siamo arrivati a trasformare un DFA in un GNFA, il prossimo passo sarà **trasformare un GNFA in un'espressione regolare**. L'idea di base è la seguente: supponiamo che un GNFA abbia $k$ stati; poiché un GNFA deve necessariamente avere uno stato iniziale e uno stato accettante, e quest'ultimi non possono coincidere, sappiamo per certo che $k\ge 2$; dunque, se $k>2$, il nostro obiettivo sarà semplificarlo e trasformarlo in un GNFA con $k-1$ stati, mentre se $k=2$ il GNFA sarà costituito solamente da un arco di transizione che collega lo stato iniziale allo stato accettante, e l'etichetta di tale arco sarà proprio l'espressione regolare equivalente al GNFA. Per capire meglio il ragionamento appena esposto, di seguito schematizziamo un esempio di applicazione dello stesso su un DFA con 3 stati:
+
+![[trasformazione_dfa_regex_esempio.png]]
+
+Il passo cruciale è proprio la **costruzione di un GNFA equivalente a quello di partenza, ma con uno stato in meno**. Ciò che dovremo fare sarà, sostanzialmente, **estrarre uno stato dall'automa** e **modificare quest'ultimo in modo che sia ancora riconosciuto lo stesso linguaggio**; per questa operazione **può essere scelto qualsiasi stato, purché non sia lo stato iniziale o quello accettante**. La modifica che andremo a fare può essere vista molto semplicemente: in parole povere, chiamando $q_{rip}$ lo stato che andiamo a rimuovere, quello che dovremo fare sarà **modificare le etichette degli archi di transizione restanti**, in modo che essi reintegrino le computazioni perse e, dati due stati $q_{i}$ e $q_{j}$, descrivano tutte le stringhe di input che porterebbero l'automa da $q_{i}$ a $q_{j}$, o direttamente o tramite $q_{rip}$. Così facendo, ci assicuriamo che il nuovo GNFA ottenuto riconosca il medesimo linguaggio del GNFA di partenza.
+
+Formalizziamo quanto detto. In generale, un GNFA accetta una stringa di simboli $w\in \Sigma^*$ se $w=w_{1}w_{2}\dots w_{k}$, dove ogni $w_{i}$ è contenuto in $\Sigma^*$, ed esiste una sequenza di stati $q_{0}q_{1}\dots q_{k}$ tale per cui:
+- $q_{0}=q_{start}$;
+- $q_{k}=q_{accept}$;
+- per ogni $i$, si ha che $w_{i}\in L(R_{i})$, con $R_{i}=\delta(q_{i\,-\,1},\,q_{i})$ (in altre parole, $R_{i}$ deve essere l'espressione regolare associata all'arco che va da $q_{i\,-\,1}$ a $q_{i}$).
+
+Dato un DFA $M$, che riconosce un linguaggio $A$, trasformiamo prima di tutto $M$ in un GNFA $G$, tramite i 4 passaggi visti in precedenza. In seguito, andiamo a trasformare $G$ nell'espressione regolare equivalente tramite la **$CONVERT(G)$**. Definiamo formalmente $CONVERT(G)$ come una **procedura ricorsiva**, in cui il **caso base** è rappresentato dal caso in cui **$G$ ha un numero di stati $k=2$**. Di seguito, vengono esposti formalmente i passaggi di tale procedura:
+1. se $k=2$, allora $G$ consisterà di uno stato iniziale, uno stato accettante e un singolo arco di transizione che collega quest'ultimi, dunque si restituisce l'espressione regolare $R$ associata a tale arco;
+2. se $k>2$, scegliere un qualsiasi stato $q_{rip}\in Q$ diverso da $q_{start}$ e da $q_{accept}$, e sia $G'=(Q',\,\Sigma,\,\delta',\,q_{start},\,q_{accept})$, dove $Q'=Q\, /\, \{q_{rip}\}$ e, per ogni $q_{i}\in Q'\, / \, \{q_{accept}\}$ e $q_{j}\in Q'\, /\, \{q_{start}\}$, si ha che $\delta'(q_{i},\,q_{j})=(R_{1})(R_{2})^*(R_{3})\cup R_{4}$, dove $R_{1}=\delta(q_{i},\,q_{rip})$, $R_{2}=\delta(q_{rip},\,q_{rip})$, $R_{3}=\delta(q_{rip},\,q_{j})$ e $R_{4}=\delta(q_{i},\,q_{j})$;
+3. riapplicare la procedura su $G'$, calcolando dunque $CONVERT(G')$.
+
+Per completare la nostra dimostrazione, dimostriamo anche la correttezza della procedura $CONVERT$, e dunque il fatto che **per ogni GNFA $G$, $CONVERT(G)$ è equivalente a $G$**. Dimostriamola per **induzione** su $k$, ossia il numero di stati di tale GNFA. Partiamo dal **caso base**, ossia il caso in cui $k=2$: se $G$ ha solo 2 stati, come abbiamo detto più volte, esso potrà avere un solo arco di transizione, dunque l'espressione regolare associata a tale arco descriverà tutte le stringhe che permettono a $G$ di raggiungere il suo stato accettante, motivo per cui essa sarà a tutti gli effetti equivalente a $G$. Procediamo quindi con il **passo induttivo**: assumendo che l'ipotesi sia vera per GNFA con $k-1$ stati, proviamo a dimostrare che ciò valga anche per GNFA con $k$ stati. Prima di tutto, mostriamo che $G$ e $G'$ riconoscono lo stesso linguaggio. Supponiamo che $G$ accetti un input $w$: ciò implica che, in un ramo accettante della sua computazione, $G$ entri in una sequenza di stati
+$$q_{start}q_{1}q_{2}q_{3}\dots q_{accept}$$
+Riconosciamo, a questo punto, due possibili scenari:
+- se $q_{rip}$ non è contenuto in tale sequenza, allora è banale affermare che anche $G'$ accetta lo stesso input;
+- se $q_{rip}$ è contenuto in tale sequenza, 
+
+[APPUNTI: Lezione 5, pag. 6]
+[LIBRO: pag. 51]
+___
+##### Esempi di trasformazione di un DFA in un'espressione regolare
+
+In questo paragrafo, vedremo due esempi di applicazione dei procedimenti visti [[ACC_02 - Automi#Equivalenza tra espressioni regolari e automi finiti|poco fa]], in cui andremo dunque a **trasformare dei DFA nelle espressioni regolari equivalenti**. Partiamo da un DFA molto semplice, costituito da 2 stati:
+
+![[trasformazione_dfa_regex_esempio1.png]]
+
+Il primo passo sarà trasformare tale DFA in un GNFA equivalente: per fare ciò, aggiungiamo un nuovo stato iniziale $s$ e un nuovo stato accettante $a$, sostituiamo la doppia etichetta dell'arco uscente e rientrante in $2$ con un'unica etichetta rappresentante l'unione dei simboli di partenza, ossia $a\cup b$, e aggiungiamo i vari archi etichettati con $\emptyset$. Fare ciò ci porta ad avere il seguente GNFA (nel grafo si omettono gli archi etichettati con $\emptyset$, ma ciò non vuol dire che non siano presenti):
+
+![[trasformazione_dfa_regex_esempio2.png]]
+
+Cominciamo dunque a ridurre il GNFA, applicando la procedura $CONVERT$: avendo il GNFA $k=4$ stati, dovremo procedere con l'estrazione di uno stato e la susseguente modifica dell'automa. Estraiamo $2$, e aggiorniamo di conseguenza gli archi restanti: nel grafo appena visto, l'arco tra $1$ e $a$ aveva come etichetta $\emptyset$, ma visto che $2$ rappresentava un "ponte" tra questi due stati ora l'etichetta di tale arco diventerà $b(a\cup b)^*$ (otteniamo questo risultato applicando la formula vista nel passaggio 2 della procedura: indicando $q_{i}$ con $1$, $q_{j}$ con $a$ e $q_{rip}$ con $2$, abbiamo che $R_{1}=b$, $R_{2}=a\cup b$, $R_{3}=\epsilon$ ed $R_{4}=\emptyset$, dunque $(R_{1})(R_{2})^*(R_{3})\cup R_{4}=b(a\cup b)^*$). Il nuovo GNFA ottenuto in seguito a questo passaggio è il seguente:
+
+![[trasformazione_dfa_regex_esempio3.png]]
+
+Avendo ora $k=3$, applichiamo nuovamente la stessa procedura: stavolta, l'unico stato eliminabile sarà $1$, e seguendo gli stessi passaggi si ha che l'arco tra $s$ e $a$, precedentemente etichettato con $\emptyset$, sarà ora associato all'espressione regolare $a^*b(a\cup b)^*$, il che porta il GNFA nella seguente forma:
+
+![[trasformazione_dfa_regex_esempio4.png]]
+
+Ora, dato che il GNFA ha $k=2$ stati, rientriamo nel caso base della procedura $CONVERT$, motivo per cui l'espressione regolare equivalente al GNFA, e dunque anche al DFA di partenza, sarà proprio $a^*b(a\cup b)^*$.
+
+Di seguito, vediamo i vari passaggi schematizzati per la risoluzione di un altro esempio un po' più complesso, stavolta con un DFA avente 3 stati:
+
+![[trasformazione_dfa_regex_esempio5.png]]
+___
+## Linguaggi non regolari
+
+[APPUNTI: 06, pag. 7]
+[LIBRO: pag. 52/56]
 ___
