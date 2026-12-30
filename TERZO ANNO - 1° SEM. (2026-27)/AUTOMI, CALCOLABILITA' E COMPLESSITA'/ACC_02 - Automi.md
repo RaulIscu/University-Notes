@@ -144,7 +144,7 @@ Forniamo, a questo punto, anche un'altra definizione, quella di "**linguaggio re
 
 In questo contesto, è chiaro che i vari linguaggi visti negli esempi del [[ACC_02 - Automi#Esempi di automi finiti|paragrafo precedente]], ossia:
 $$\begin{align} &L(M_{1})=\{w\,|\,w\text{ contiene almeno un } 1\text{ e un numero pari di } 0\text{ segue l'ultimo }1\} \\&L(M_{2})=\{w\,|\,w\text{ termina con un }1\} \\&L(M_{3})=\{w\,|\,w\text{ è la stringa vuota }\epsilon\text{ oppure termina con uno 0}\} \\&L(M_{4})=\{w\,|\,\text{la somma dei simboli in }w\text{ è }0\text{ mod }3,\text{ con }(RESET)\text{ che riporta la somma a }0\} \end{align}$$
-sono tutti linguaggi regolari, dato che tutti sono riconosciuti da un automa finito. Vedremo, in seguito, che **non tutti i linguaggi sono regolari**, e ne esistono molti che non possono essere riconosciuti da un automa.
+sono tutti linguaggi regolari, dato che tutti sono riconosciuti da un automa finito. Vedremo, in seguito, che **[[ACC_02 - Automi#Linguaggi non regolari|non tutti i linguaggi sono regolari]]**, e ne esistono molti che non possono essere riconosciuti da un automa.
 ___
 ##### Progettare un automa finito
 
@@ -503,13 +503,16 @@ Dato un DFA $M$, che riconosce un linguaggio $A$, trasformiamo prima di tutto $M
 2. se $k>2$, scegliere un qualsiasi stato $q_{rip}\in Q$ diverso da $q_{start}$ e da $q_{accept}$, e sia $G'=(Q',\,\Sigma,\,\delta',\,q_{start},\,q_{accept})$, dove $Q'=Q\, /\, \{q_{rip}\}$ e, per ogni $q_{i}\in Q'\, / \, \{q_{accept}\}$ e $q_{j}\in Q'\, /\, \{q_{start}\}$, si ha che $\delta'(q_{i},\,q_{j})=(R_{1})(R_{2})^*(R_{3})\cup R_{4}$, dove $R_{1}=\delta(q_{i},\,q_{rip})$, $R_{2}=\delta(q_{rip},\,q_{rip})$, $R_{3}=\delta(q_{rip},\,q_{j})$ e $R_{4}=\delta(q_{i},\,q_{j})$;
 3. riapplicare la procedura su $G'$, calcolando dunque $CONVERT(G')$.
 
-Per completare la nostra dimostrazione, dimostriamo anche la correttezza della procedura $CONVERT$, e dunque il fatto che **per ogni GNFA $G$, $CONVERT(G)$ è equivalente a $G$**. Dimostriamola per **induzione** su $k$, ossia il numero di stati di tale GNFA. Partiamo dal **caso base**, ossia il caso in cui $k=2$: se $G$ ha solo 2 stati, come abbiamo detto più volte, esso potrà avere un solo arco di transizione, dunque l'espressione regolare associata a tale arco descriverà tutte le stringhe che permettono a $G$ di raggiungere il suo stato accettante, motivo per cui essa sarà a tutti gli effetti equivalente a $G$. Procediamo quindi con il **passo induttivo**: assumendo che l'ipotesi sia vera per GNFA con $k-1$ stati, proviamo a dimostrare che ciò valga anche per GNFA con $k$ stati. Prima di tutto, mostriamo che $G$ e $G'$ riconoscono lo stesso linguaggio. Supponiamo che $G$ accetti un input $w$: ciò implica che, in un ramo accettante della sua computazione, $G$ entri in una sequenza di stati
+Per completare la nostra dimostrazione, dimostriamo anche la correttezza della procedura $CONVERT$, e dunque il fatto che **per ogni GNFA $G$, $CONVERT(G)$ è equivalente a $G$**. Dimostriamola per **induzione** su $k$, ossia il numero di stati di tale GNFA. Partiamo dal **caso base**, ossia il caso in cui $k=2$: se $G$ ha solo 2 stati, come abbiamo detto più volte, esso potrà avere un solo arco di transizione, dunque l'espressione regolare associata a tale arco descriverà tutte le stringhe che permettono a $G$ di raggiungere il suo stato accettante, motivo per cui essa sarà a tutti gli effetti equivalente a $G$. Procediamo quindi con il **passo induttivo**: assumendo che l'ipotesi sia vera per GNFA con $k-1$ stati, proviamo a dimostrare che ciò valga anche per GNFA con $k$ stati. Prima di tutto, mostriamo che $G$ e $G'$ riconoscono lo stesso linguaggio, e per fare ciò procediamo in due direzioni:
+$$\text{se }G\text{ accetta un input }w\text{, allora lo accetta anche }G'\,\,\,\,\,\,\,\,\,\,\text{se }G'\text{ accetta un input }w\text{, allora lo accetta anche }G$$
+Supponiamo che $G$ accetti un input $w$: ciò implica che, in un ramo accettante della sua computazione, $G$ entri in una sequenza di stati
 $$q_{start}q_{1}q_{2}q_{3}\dots q_{accept}$$
 Riconosciamo, a questo punto, due possibili scenari:
-- se $q_{rip}$ non è contenuto in tale sequenza, allora è banale affermare che anche $G'$ accetta lo stesso input;
-- se $q_{rip}$ è contenuto in tale sequenza, 
+- se $q_{rip}$ non è contenuto in tale sequenza, tutti gli stati percorsi dalla computazione esistono ancora in $G'$, e la stessa sequenza di stati rimane valida dato che $R_{4}$ (i vecchi modi per arrivare da $q_{i}$ a $q_{j}$ in modo diretto) viene conservato nella nuova etichetta come parte di un'unione;
+- se $q_{rip}$ è contenuto in tale sequenza, sarà possibile eliminare qualsiasi successione di uno o più $q_{rip}$ consecutivi ottenendo comunque una computazione accettante anche per $G'$, dato che la sotto-stringa di input relativa a tale successione viene catturata dalla nuova etichetta (il passaggio dallo stato precedente alla prima occorrenza di $q_{rip}$ corrisponde a $R_{1}$, eventuali autoanelli su $q_{rip}$ corrispondono a $R_{2}^*$, il passaggio dall'ultima occorrenza di $q_{rip}$ allo stato successivo corrisponde a $R_{3}$).
 
-[APPUNTI: Lezione 5, pag. 6]
+Possiamo quindi ritenere dimostrata la prima affermazione, dunque se $G$ accetta un input $w$, allora tale input verrà accettato anche da $G'$. Ma è vero anche il contrario? Supponiamo che $G'$ accetti un input $w$: poiché ogni arco tra due stati $q_{i}$ e $q_{j}$ in $G'$ descrive la collezione delle stringhe di simboli che portano da $q_{i}$ a $q_{j}$ in $G$, o direttamente o indirettamente attraverso $q_{rip}$, banalmente è certo che anche $G$ debba accettare lo stesso input. Abbiamo, dunque, dimostrato che $G$ e $G'$ riconoscono lo stesso linguaggio.
+
 [LIBRO: pag. 51]
 ___
 ##### Esempi di trasformazione di un DFA in un'espressione regolare
@@ -538,6 +541,25 @@ Di seguito, vediamo i vari passaggi schematizzati per la risoluzione di un altro
 ___
 ## Linguaggi non regolari
 
-[APPUNTI: 06, pag. 7]
-[LIBRO: pag. 52/56]
+Come abbiamo anticipato [[ACC_02 - Automi#Definizione formale di computazione|in precedenza]], **non tutti i linguaggi sono regolari**, dunque esistono alcuni linguaggi che non possono essere riconosciuti da alcun automa finito. Consideriamo, ad esempio, il seguente linguaggio $B$:
+$$B=\{0^n 1^n\,|\,n\ge 0\}$$
+ossia l'insieme delle stringhe composte dalla concatenazione tra un certo numero di $0$ e, successivamente, quello stesso numero di $1$. Se provassimo a [[ACC_02 - Automi#Progettare un automa finito|progettare un automa finito]] che riconosca $B$, notiamo subito che l'automa avrebbe bisogno di ricordare per tutta la computazione il numero di $0$ consecutivi letti, in modo da poter poi confrontare tale numero con quello degli $1$ consecutivi letti; dato, però, che non vi è un limite superiore al valore di $n$, l'automa potrebbe dover tenere traccia di un numero infinito di possibilità, il che è ovviamente impossibile con un automa finito.
+
+In questo paragrafo, approfondiremo come **dimostrare che un linguaggio non è regolare**.
+
+##### Pumping Lemma
+
+La tecnica che utilizzeremo per dimostrare la non regolarità di un linguaggio deriva da un teorema sui linguaggi regolari, il cosiddetto "**Pumping Lemma**". Tale teorema, sostanzialmente, afferma che ogni linguaggio regolare ha una particolare proprietà; dunque, se riusciamo a dimostrare che un determinato linguaggio non ha tale proprietà, potremo essere sicuri del fatto che esso non sia regolare. Vediamo subito l'enunciato di questo Pumping Lemma:
+
+> Se $A$ è un linguaggio regolare, allora esiste un numero $p$ (chiamato "**lunghezza di pumping**") tale per cui, se $w$ è una qualsiasi stringa in $A$ lunga almeno $p$ simboli, allora $w$ può essere divisa in tre parti $w=xyz$ che soddisfano le seguenti condizioni:
+> 1. per ogni $i\ge 0$, $xy^iz\in A$;
+> 2. $|y|> 0$;
+> 3. $|xy|\le p$.
+
+Nella divisione di $w$ nelle sotto-stringhe $xyz$, $x$ o $z$ potrebbero anche consistere nella stringa vuota $\epsilon$, ma ciò non è possibile per $y$, dato che la condizione $2$ del Pumping Lemma afferma che la lunghezza di $y$ debba essere maggiore di 0. La condizione $3$, invece, impone che le sotto-stringhe $x$ e $y$, insieme, debbano avere al più lunghezza pari alla lunghezza di pumping $p$.
+
+Per comprendere meglio l'idea dietro il Pumping Lemma, seguiamo il seguente ragionamento. Supponiamo di avere un DFA $M=(Q,\,\Sigma,\,\delta,\,q_{1},\,F)$, tale per cui $L(M)=A$, e consideriamo come lunghezza di pumping $p$ il numero di stati di $M$. Mostriamo, dunque, che ogni stringa $w$ lunga almeno $p$ in $A$ rispetta le tre condizioni del Pumping Lemma (se non esistesse alcuna stringa in $A$ lunga almeno $p$, le condizioni del lemma diventerebbero banalmente vere). Se la stringa $w\in A$ ha lunghezza almeno $p$, consideriamo la sequenza di stati che attraversa $M$ nella computazione con input $w$: tale computazione, ovviamente inizierà con lo stato iniziale $q_{1}$, per poi finire ad esempio nello stato $q_{3}$, poi $q_{20}$, $q_{9}$ e così via, fino ad arrivare all'ipotetico stato $q_{13}$ al termine di $w$; dato che la stringa $w$ appartiene ad $A$, $M$ accetta $w$, e dunque lo stato in cui termina la computazione di tale stringa (nel nostro esempio, $q_{13}$) deve essere uno stato accettante. Ora, indicando con $n$ la lunghezza di $w$, possiamo affermare con sicurezza che la sequenza di stati $q_{1}q_{3}q_{20}q_{9}\dots q_{13}$ ha lunghezza $n+1$, e dato che $n\ge p$ per ipotesi, sappiamo per certo che $n+1$ è strettamente maggiore di $p$, il che ci permette di dedurre che tale sequenza di stati contiene almeno uno stato che si ripete. Supponiamo, per esempio, che tale stato sia $q_{9}$
+
+[APPUNTI: 06, pag. 9]
+[LIBRO: pag. 54/56]
 ___
