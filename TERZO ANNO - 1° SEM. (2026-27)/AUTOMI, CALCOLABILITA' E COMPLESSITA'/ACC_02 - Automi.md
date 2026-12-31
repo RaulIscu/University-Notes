@@ -541,9 +541,9 @@ Di seguito, vediamo i vari passaggi schematizzati per la risoluzione di un altro
 ___
 ## Linguaggi non regolari
 
-Come abbiamo anticipato [[ACC_02 - Automi#Definizione formale di computazione|in precedenza]], **non tutti i linguaggi sono regolari**, dunque esistono alcuni linguaggi che non possono essere riconosciuti da alcun automa finito. Consideriamo, ad esempio, il seguente linguaggio $B$:
-$$B=\{0^n 1^n\,|\,n\ge 0\}$$
-ossia l'insieme delle stringhe composte dalla concatenazione tra un certo numero di $0$ e, successivamente, quello stesso numero di $1$. Se provassimo a [[ACC_02 - Automi#Progettare un automa finito|progettare un automa finito]] che riconosca $B$, notiamo subito che l'automa avrebbe bisogno di ricordare per tutta la computazione il numero di $0$ consecutivi letti, in modo da poter poi confrontare tale numero con quello degli $1$ consecutivi letti; dato, però, che non vi è un limite superiore al valore di $n$, l'automa potrebbe dover tenere traccia di un numero infinito di possibilità, il che è ovviamente impossibile con un automa finito.
+Come abbiamo anticipato [[ACC_02 - Automi#Definizione formale di computazione|in precedenza]], **non tutti i linguaggi sono regolari**, dunque esistono alcuni linguaggi che non possono essere riconosciuti da alcun automa finito. Consideriamo, ad esempio, il seguente linguaggio $A$:
+$$A=\{0^n 1^n\,|\,n\ge 0\}$$
+ossia l'insieme delle stringhe composte dalla concatenazione tra un certo numero di $0$ e, successivamente, quello stesso numero di $1$. Se provassimo a [[ACC_02 - Automi#Progettare un automa finito|progettare un automa finito]] che riconosca $A$, notiamo subito che l'automa avrebbe bisogno di ricordare per tutta la computazione il numero di $0$ consecutivi letti, in modo da poter poi confrontare tale numero con quello degli $1$ consecutivi letti; dato, però, che non vi è un limite superiore al valore di $n$, l'automa potrebbe dover tenere traccia di un numero infinito di possibilità, il che è ovviamente impossibile con un automa finito.
 
 In questo paragrafo, approfondiremo come **dimostrare che un linguaggio non è regolare**.
 
@@ -558,8 +558,31 @@ La tecnica che utilizzeremo per dimostrare la non regolarità di un linguaggio d
 
 Nella divisione di $w$ nelle sotto-stringhe $xyz$, $x$ o $z$ potrebbero anche consistere nella stringa vuota $\epsilon$, ma ciò non è possibile per $y$, dato che la condizione $2$ del Pumping Lemma afferma che la lunghezza di $y$ debba essere maggiore di 0. La condizione $3$, invece, impone che le sotto-stringhe $x$ e $y$, insieme, debbano avere al più lunghezza pari alla lunghezza di pumping $p$.
 
-Per comprendere meglio l'idea dietro il Pumping Lemma, seguiamo il seguente ragionamento. Supponiamo di avere un DFA $M=(Q,\,\Sigma,\,\delta,\,q_{1},\,F)$, tale per cui $L(M)=A$, e consideriamo come lunghezza di pumping $p$ il numero di stati di $M$. Mostriamo, dunque, che ogni stringa $w$ lunga almeno $p$ in $A$ rispetta le tre condizioni del Pumping Lemma (se non esistesse alcuna stringa in $A$ lunga almeno $p$, le condizioni del lemma diventerebbero banalmente vere). Se la stringa $w\in A$ ha lunghezza almeno $p$, consideriamo la sequenza di stati che attraversa $M$ nella computazione con input $w$: tale computazione, ovviamente inizierà con lo stato iniziale $q_{1}$, per poi finire ad esempio nello stato $q_{3}$, poi $q_{20}$, $q_{9}$ e così via, fino ad arrivare all'ipotetico stato $q_{13}$ al termine di $w$; dato che la stringa $w$ appartiene ad $A$, $M$ accetta $w$, e dunque lo stato in cui termina la computazione di tale stringa (nel nostro esempio, $q_{13}$) deve essere uno stato accettante. Ora, indicando con $n$ la lunghezza di $w$, possiamo affermare con sicurezza che la sequenza di stati $q_{1}q_{3}q_{20}q_{9}\dots q_{13}$ ha lunghezza $n+1$, e dato che $n\ge p$ per ipotesi, sappiamo per certo che $n+1$ è strettamente maggiore di $p$, il che ci permette di dedurre che tale sequenza di stati contiene almeno uno stato che si ripete. Supponiamo, per esempio, che tale stato sia $q_{9}$
+Ora, **dimostriamo la correttezza del Pumping Lemma**. Consideriamo un automa $M=(Q,\,\Sigma,\,\delta,\,q_{1},\,F)$ tale per cui $L(M)=L$, dunque con $L$ che è a tutti gli effetti un [[ACC_02 - Automi#Definizione formale di computazione|linguaggio regolare]], e indichiamo con $p$ il numero di stati di $M$ ($p=|Q|$); inoltre, sia $w=w_{1}w_{2}\dots w_{n}\in L$ una stringa di lunghezza $n$ del linguaggio $L$, con $n\ge p$. Indichiamo con $r_{1}r_{2}\dots r_{n+1}$ la sequenza di stati attraversati da $M$ processando l'input $w$, in modo che per ogni $1\le i\le n$ valga che $\delta(r_{i},\,w_{i})=r_{i+1}$ (banalmente, sappiamo che $r_{1}=q_{1}$, ossia lo stato iniziale di $M$): siccome $n+1\ge p+1$, possiamo affermare con sicurezza che all'interno della sequenza di stati $r_{1}r_{2}\dots r_{n+1}$ ci deve essere almeno uno stato ripetuto; chiameremo la prima occorrenza di tale stato $r_{j}$, e la sua seconda occorrenza $r_{l}$. Dato che $r_{l}$ si presenta necessariamente tra le prime $p+1$ posizioni della sequenza di stati che inizia in $r_{1}$, possiamo affermare che $l\le p+1$. Scomponiamo, a questo punto, $w$ nelle 3 componenti $xyz$:
+1. $x=w_{1}\dots w_{j-1}$;
+2. $y=w_{j}\dots w_{l-1}$;
+3. $z=w_{l}\dots w_{n}$.
 
-[APPUNTI: 06, pag. 9]
-[LIBRO: pag. 54/56]
+In altre parole, $x$ porterà $M$ dallo stato iniziale $r_{1}$ alla prima occorrenza $r_{j}$ dello stato ripetuto, $y$ porterà $M$ da $r_{j}$ alla seconda occorrenza $r_{l}$ dello stato ripetuto, e $z$ porterà $M$ da $r_{l}$ allo stato $r_{n+1}$, che sarà sicuramente uno stato accettante dato che $w\in L$. Ciò implica che $M$ accetterà anche qualsiasi stringa della forma $xy^iz$, con $i\ge 0$, dato che un qualsiasi numero di occorrenze consecutive della sotto-stringa $y$ lascerà sempre l'automa $M$ nello stesso stato; al tempo stesso, dato che sappiamo che $j\neq l$, ossia che $r_{j}$ e $r_{l}$ sono due occorrenze ben distinte dello stesso stato, banalmente è vero anche che $|y|> 0$; infine, avendo stabilito che $l\le p+1$, possiamo affermare anche che $|xy|=l-1\le p$. Sono dunque verificate tutte e 3 le condizioni del Pumping Lemma, e ne abbiamo così dimostrato la correttezza.
+___
+##### Applicazioni del Pumping Lemma
+
+Come anticipato a inizio paragrafo, **il [[ACC_02 - Automi#Pumping Lemma|Pumping Lemma]] può essere usato per dimostrare che un linguaggio non è regolare**. Per fare ciò su un certo linguaggio $A$, tipicamente si segue il seguente iter:
+1. assumere, per assurdo, che $A$ sia regolare;
+2. utilizzare il Pumping Lemma per assicurare l'esistenza di una lunghezza di pumping $p$ tale per cui tutte le stringhe di lunghezza maggiore o uguale a $p$ in $A$ rispettino le 3 condizioni dello stesso;
+3. trovare una stringa $w$ in $A$ con lunghezza maggiore o uguale a $p$ ma che non rispetta le condizioni del Pumping Lemma, e si dimostri ciò considerando tutti i modi possibili di dividere $w$ nelle tre componenti $xyz$ (tipicamente, per ciascuna di queste divisioni, si potrà trovare un valore $i$ tale per cui $xy^iz\not\in A$);
+4. l'esistenza di $w$ contraddice l'ipotesi fatta al punto $1$, motivo per cui $A$ non può essere regolare.
+
+La corretta esecuzione del punto $3$ richiede un po' di ragionamento creativo, e potrebbe essere possibile provare diversi candidati prima di trovare una stringa $w$ che permetta di proseguire la dimostrazione con successo. Il segreto sta nel **provare stringhe di $A$ che sembrino esibire "l'essenza" della sua non regolarità**. Per capire meglio cosa si intende con ciò, vediamo alcuni **esempi di applicazione del Pumping Lemma**.
+
+Consideriamo, ad esempio, il linguaggio $A=\{0^n 1^n\,|\,n\ge 0\}$, che abbiamo già intravisto a inizio paragrafo, e dimostriamo che non sia regolare. Procedendo per assurdo, assumiamo inizialmente che $A$ sia regolare. Consideriamo, a questo punto, una stringa $w=0^p 1^p$, dove $p$ è la lunghezza di pumping: essendo $w$ una stringa del linguaggio $A$, ed avendo $w$ lunghezza maggiore di $p$, il Pumping Lemma ci assicura che $w$ potrà essere divisa in tre componenti $xyz$, tali che per ogni $i\ge 0$ si ha che $xy^iz\in A$. Per dimostrare come ciò sia impossibile, consideriamo i tre possibili casi per $y$:
+- se $y$ è composta solo da simboli $0$, duplicare $y$ anche solo una volta per ottenere, ad esempio, la stringa $xyyz$ (dunque, considerando $i=2$) porta a una stringa che contiene più $0$ che $1$, ma ciò non è possibile per una stringa di $A$, dunque in questo caso $xy^iz\not\in A$;
+- se $y$ è composta solo da simboli $1$, si arriva alla stessa contraddizione vista al punto precedente ma centrata sul simbolo $1$, dunque in questo caso $xy^iz\not\in A$;
+- se $y$ è composta sia da simboli $0$ che da simboli $1$, per fare in modo che $xyz$ sia contenuta in $A$ essa deve necessariamente presentarsi nella forma $0^j 1^k$, con $j,\,k\ge 1$, tuttavia ciò implica che considerando ad esempio la stringa $xyyz$ (dunque, considerando $i=2$) si avrà un certo numero di $1$ compreso tra due sotto-sequenze di simboli $0$, ma ciò non è possibile per una stringa di $A$, dunque in questo caso $xy^iz\not\in A$.
+
+Avendo dimostrato che si avrebbe una contraddizione in ogni possibile forma di $y$, abbiamo dimostrato anche la falsità dell'ipotesi per assurdo iniziale, e dunque possiamo affermare che il linguaggio $A$ non è regolare.
+
+
+
+[LIBRO: pag. 55 - 56]
 ___
